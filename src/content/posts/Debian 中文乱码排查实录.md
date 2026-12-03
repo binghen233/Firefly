@@ -1,9 +1,10 @@
-```markdown
+---
 title: "Debian 中文乱码排查实录：cat 正常但 nano/vi 乱码的完整解决过程"
-date: 2026-11-16
+published: 2026-11-16 00:00:00
+category: Linux
 tags: [Debian, Linux, locale, 中文乱码, 运维]
-categories: [Linux]
-```
+---
+
 ## 摘要
 
 在一台 Debian Trixie 服务器上，`cat` 显示中文正常，但 `nano` 和 `vi` 打开中文文件却出现两种不同的乱码。排查后发现这不是文件编码问题，而是 **locale 环境变量在登录时被多处覆盖为 `C`** 导致的连锁故障。本文完整记录排查过程、根因分析和修复方案，并附一个可复用的排查脚本。
