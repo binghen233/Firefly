@@ -111,12 +111,15 @@ uv venv .myenv
 
 ### 4.1 初始化新项目
 
+在当前目录下创建python隔离环境
+
 ```bash
-uv init my_project
-cd my_project
+uv init --bare
 ```
 
-生成的结构：
+加`--bare`就只生成pyproject.toml文件，更干净
+
+完整生成的结构为：
 
 ```text
 my_project/
