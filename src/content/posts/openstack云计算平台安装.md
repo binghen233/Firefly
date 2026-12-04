@@ -1,10 +1,11 @@
 ---
 title: OpenStack Train 云计算平台安装与管理指南
-published: 2025-11-21 12:00:00
+description: "在 openEuler 22.03 上部署 OpenStack Train 的完整指南，含环境准备，Keystone/Glance/Nova/Neutron/Cinder 安装与高可用、调优。"
+published: 2025-11-21 12:00:00+08:00
 tags: [云计算, 系统管理, Linux]
+category: 云计算
 ---
 
-# OpenStack Train 云计算平台安装指南
 
 ## 文档概述
 
@@ -1544,18 +1545,18 @@ openstack volume create --size 8 volume1
 openstack volume list
 ```
 
-# 5. 虚拟网络与云主机管理
+## 5. 虚拟网络与云主机管理
 
-## 5.1 虚拟网络配置
+### 5.1 虚拟网络配置
 
-### 5.1.1 安装网桥工具
+#### 5.1.1 安装网桥工具
 
 在两个节点上安装：
 ```bash
 yum -y install bridge-utils
 ```
 
-### 5.1.2 使用命令创建虚拟网络
+#### 5.1.2 使用命令创建虚拟网络
 
 创建外部网络：
 ```bash
@@ -1583,9 +1584,9 @@ ip a
 brctl show
 ```
 
-## 5.2 实例类型管理
+### 5.2 实例类型管理
 
-### 5.2.1 创建实例类型
+#### 5.2.1 创建实例类型
 
 使用命令创建：
 ```bash
@@ -1600,9 +1601,9 @@ openstack flavor list
 openstack flavor show myflavor
 ```
 
-## 5.3 云主机管理
+### 5.3 云主机管理
 
-### 5.3.1 创建云主机
+#### 5.3.1 创建云主机
 
 使用命令创建云主机：
 ```bash
@@ -1626,7 +1627,7 @@ openstack server create --flavor myflavor \
   myinstance
 ```
 
-### 5.3.2 管理云主机
+#### 5.3.2 管理云主机
 
 查看云主机状态：
 ```bash
@@ -1655,26 +1656,26 @@ openstack server delete myinstance
 openstack console url show myinstance
 ```
 
-## 故障排除与注意事项
+### 故障排除与注意事项
 
-### 常见问题
+#### 常见问题
 
 1. **网络连接问题**：检查防火墙和SELinux状态
 2. **服务启动失败**：查看日志文件 `/var/log/<service>/`
 3. **数据库连接问题**：验证数据库服务状态和连接参数
 
-### 重要提醒
+#### 重要提醒
 
 - 安装过程中建议定期创建虚拟机快照
 - 所有密码建议使用更复杂的组合
 - 生产环境应启用适当的安全配置
 - 定期检查服务状态和日志文件
 
-# 7. 备份与恢复策略
+## 7. 备份与恢复策略
 
-## 7.1 数据库备份
+### 7.1 数据库备份
 
-### 7.1.1 定期备份
+#### 7.1.1 定期备份
 ```bash
 # 备份所有OpenStack数据库
 mysqldump -uroot -p000000 --all-databases > openstack_backup_$(date +%Y%m%d).sql
@@ -1688,7 +1689,7 @@ mysqldump -uroot -p000000 cinder > cinder_backup_$(date +%Y%m%d).sql
 mysqldump -uroot -p000000 placement > placement_backup_$(date +%Y%m%d).sql
 ```
 
-### 7.1.2 数据库恢复
+#### 7.1.2 数据库恢复
 ```bash
 # 恢复所有数据库
 mysql -uroot -p000000 < openstack_backup_20251121.sql
@@ -1697,9 +1698,9 @@ mysql -uroot -p000000 < openstack_backup_20251121.sql
 mysql -uroot -p000000 keystone < keystone_backup_20251121.sql
 ```
 
-## 7.2 配置文件备份
+### 7.2 配置文件备份
 
-### 7.2.1 定期备份配置文件
+#### 7.2.1 定期备份配置文件
 ```bash
 # 备份OpenStack配置文件
 tar -czvf openstack_configs_$(date +%Y%m%d).tar.gz /etc/{keystone,glance,nova,neutron,cinder,placement,openstack-dashboard}
@@ -1708,15 +1709,15 @@ tar -czvf openstack_configs_$(date +%Y%m%d).tar.gz /etc/{keystone,glance,nova,ne
 tar -czvf system_configs_$(date +%Y%m%d).tar.gz /etc/{sysconfig,network-scripts,yum.repos.d}
 ```
 
-### 7.2.2 配置文件恢复
+#### 7.2.2 配置文件恢复
 ```bash
 # 恢复配置文件
 tar -xzvf openstack_configs_20251121.tar.gz -C /
 ```
 
-## 7.3 镜像和卷备份
+### 7.3 镜像和卷备份
 
-### 7.3.1 镜像备份
+#### 7.3.1 镜像备份
 ```bash
 # 导出镜像
 glance image-download --file cirros_backup.qcow2 cirros
@@ -1725,7 +1726,7 @@ glance image-download --file cirros_backup.qcow2 cirros
 glance image-create --file cirros_backup.qcow2 --disk-format qcow2 --container-format bare --name cirros_restored
 ```
 
-### 7.3.2 卷备份
+#### 7.3.2 卷备份
 ```bash
 # 创建卷备份
 openstack volume backup create --name volume1_backup volume1
@@ -1734,11 +1735,11 @@ openstack volume backup create --name volume1_backup volume1
 openstack volume backup restore volume1_backup volume1
 ```
 
-# 8. 安全加固措施
+## 8. 安全加固措施
 
-## 8.1 网络安全
+### 8.1 网络安全
 
-### 8.1.1 防火墙配置
+#### 8.1.1 防火墙配置
 ```bash
 # 启用防火墙
 systemctl start firewalld
@@ -1761,14 +1762,14 @@ firewall-cmd --permanent --add-port=2380/tcp  # etcd peer
 firewall-cmd --reload
 ```
 
-### 8.1.2 网络隔离
+#### 8.1.2 网络隔离
 - 管理网络（192.168.10.0/24）：仅用于OpenStack组件间通信
 - 外部网络（192.168.20.0/24）：用于云主机访问外部网络
 - 租户网络：用于云主机间通信
 
-## 8.2 认证安全
+### 8.2 认证安全
 
-### 8.2.1 密码策略
+#### 8.2.1 密码策略
 ```bash
 # 修改密码策略
 vi /etc/security/pwquality.conf
@@ -1782,7 +1783,7 @@ lcredit = -1
 ocredit = -1
 ```
 
-### 8.2.2 令牌安全
+#### 8.2.2 令牌安全
 ```bash
 # 配置令牌过期时间
 vi /etc/keystone/keystone.conf
@@ -1791,14 +1792,14 @@ vi /etc/keystone/keystone.conf
 expiration = 3600  # 1小时
 ```
 
-### 8.2.3 访问控制
+#### 8.2.3 访问控制
 - 最小权限原则：只为用户分配必要的角色
 - 定期审查用户权限
 - 启用多因素认证（如可能）
 
-## 8.3 TLS/SSL配置
+### 8.3 TLS/SSL配置
 
-### 8.3.1 配置HTTPS
+#### 8.3.1 配置HTTPS
 ```bash
 # 生成自签名证书
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
@@ -1809,7 +1810,7 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 vi /etc/httpd/conf.d/ssl.conf
 ```
 
-### 8.3.2 配置服务使用HTTPS
+#### 8.3.2 配置服务使用HTTPS
 ```bash
 # 配置Keystone使用HTTPS
 vi /etc/keystone/keystone.conf
@@ -1819,11 +1820,11 @@ certfile = /etc/pki/tls/certs/httpd.crt
 keyfile = /etc/pki/tls/private/httpd.key
 ```
 
-# 9. 监控与告警方案
+## 9. 监控与告警方案
 
-## 9.1 监控工具
+### 9.1 监控工具
 
-### 9.1.1 安装Prometheus和Grafana
+#### 9.1.1 安装Prometheus和Grafana
 ```bash
 # 安装Prometheus
 yum -y install prometheus
@@ -1836,7 +1837,7 @@ systemctl enable prometheus grafana-server
 systemctl start prometheus grafana-server
 ```
 
-### 9.1.2 配置Prometheus
+#### 9.1.2 配置Prometheus
 ```yaml
 # /etc/prometheus/prometheus.yml
 scrape_configs:
@@ -1851,28 +1852,28 @@ scrape_configs:
       - targets: ['controller:9419']
 ```
 
-## 9.2 关键监控指标
+### 9.2 关键监控指标
 
-### 9.2.1 系统指标
+#### 9.2.1 系统指标
 - CPU使用率
 - 内存使用率
 - 磁盘空间
 - 网络流量
 
-### 9.2.2 OpenStack服务指标
+#### 9.2.2 OpenStack服务指标
 - 服务状态
 - API响应时间
 - 队列长度
 - 错误率
 
-### 9.2.3 云主机指标
+#### 9.2.3 云主机指标
 - 云主机数量
 - 资源使用率
 - 启动/关闭时间
 
-## 9.3 告警配置
+### 9.3 告警配置
 
-### 9.3.1 Prometheus告警规则
+#### 9.3.1 Prometheus告警规则
 ```yaml
 # /etc/prometheus/rules/openstack.rules
 groups:
@@ -1897,7 +1898,7 @@ groups:
       description: "CPU usage is above 80% for 5 minutes"
 ```
 
-### 9.3.2 告警通知
+#### 9.3.2 告警通知
 ```yaml
 # /etc/prometheus/alertmanager.yml
 global:
@@ -1920,11 +1921,11 @@ receivers:
     send_resolved: true
 ```
 
-# 10. 性能调优建议
+## 10. 性能调优建议
 
-## 10.1 系统调优
+### 10.1 系统调优
 
-### 10.1.1 内核参数调优
+#### 10.1.1 内核参数调优
 ```bash
 # 编辑sysctl配置
 vi /etc/sysctl.conf
@@ -1941,7 +1942,7 @@ net.ipv4.tcp_keepalive_intvl = 15
 sysctl -p
 ```
 
-### 10.1.2 内存管理调优
+#### 10.1.2 内存管理调优
 ```bash
 # 编辑内存配置
 vi /etc/sysctl.conf
@@ -1954,9 +1955,9 @@ vm.overcommit_memory = 1
 sysctl -p
 ```
 
-## 10.2 OpenStack服务调优
+### 10.2 OpenStack服务调优
 
-### 10.2.1 Nova调优
+#### 10.2.1 Nova调优
 ```bash
 # 编辑Nova配置
 vi /etc/nova/nova.conf
@@ -1978,7 +1979,7 @@ workers = 4
 workers = 4
 ```
 
-### 10.2.2 Neutron调优
+#### 10.2.2 Neutron调优
 ```bash
 # 编辑Neutron配置
 vi /etc/neutron/neutron.conf
@@ -1994,7 +1995,7 @@ api_timeout = 60
 num_agents = 4
 ```
 
-### 10.2.3 Cinder调优
+#### 10.2.3 Cinder调优
 ```bash
 # 编辑Cinder配置
 vi /etc/cinder/cinder.conf
@@ -2010,9 +2011,9 @@ api_timeout = 60
 workers = 4
 ```
 
-## 10.3 数据库调优
+### 10.3 数据库调优
 
-### 10.3.1 MariaDB调优
+#### 10.3.1 MariaDB调优
 ```bash
 # 编辑MySQL配置
 vi /etc/my.cnf.d/openstack.cnf
@@ -2029,37 +2030,37 @@ query_cache_size = 64M
 query_cache_type = 1
 ```
 
-# 11. 高可用部署方案
+## 11. 高可用部署方案
 
-## 11.1 架构设计
+### 11.1 架构设计
 
-### 11.1.1 多控制节点架构
+#### 11.1.1 多控制节点架构
 - 2-3个控制节点
 - 负载均衡器（如HAProxy）
 - 共享存储（如NFS或Ceph）
 - 数据库集群（如MariaDB Galera）
 - 消息队列集群（如RabbitMQ集群）
 
-### 11.1.2 网络设计
+#### 11.1.2 网络设计
 - 管理网络：用于控制节点间通信
 - 外部网络：用于云主机访问外部
 - 内部网络：用于计算节点间通信
 - 存储网络：用于存储设备通信
 
-## 11.2 部署步骤
+### 11.2 部署步骤
 
-### 11.2.1 准备工作
+#### 11.2.1 准备工作
 - 配置负载均衡器
 - 配置共享存储
 - 配置数据库集群
 - 配置消息队列集群
 
-### 11.2.2 控制节点部署
+#### 11.2.2 控制节点部署
 - 在每个控制节点上安装相同的OpenStack服务
 - 配置服务使用共享数据库和消息队列
 - 配置负载均衡器指向所有控制节点
 
-### 11.2.3 服务配置
+#### 11.2.3 服务配置
 ```bash
 # 配置Keystone使用数据库集群
 vi /etc/keystone/keystone.conf
@@ -2074,46 +2075,46 @@ vi /etc/nova/nova.conf
 transport_url = rabbit://rabbitmq:000000@controller1:5672,controller2:5672,controller3:5672
 ```
 
-# 12. 升级与维护指南
+## 12. 升级与维护指南
 
-## 12.1 升级步骤
+### 12.1 升级步骤
 
-### 12.1.1 准备工作
+#### 12.1.1 准备工作
 - 备份所有数据和配置
 - 停止所有OpenStack服务
 - 更新系统包
 
-### 12.1.2 服务升级
+#### 12.1.2 服务升级
 - 升级数据库模式
 - 升级服务软件包
 - 启动服务
 - 验证服务状态
 
-### 12.1.3 验证升级
+#### 12.1.3 验证升级
 - 检查服务状态
 - 测试API功能
 - 验证云主机操作
 
-## 12.2 日常维护
+### 12.2 日常维护
 
-### 12.2.1 定期维护
+#### 12.2.1 定期维护
 - 备份数据和配置
 - 更新系统和服务包
 - 清理日志文件
 - 检查磁盘空间
 
-### 12.2.2 故障处理
+#### 12.2.2 故障处理
 - 查看服务日志
 - 检查服务状态
 - 验证网络连接
 - 测试数据库连接
 - 重启故障服务
 
-## 总结
+### 总结
 
 本文档提供了OpenStack Train版本在openEuler系统上的完整安装指南，涵盖了从环境准备到核心服务配置的全过程。
 
-### 已安装的核心服务
+#### 已安装的核心服务
 
 | 服务名称 | 功能描述 | 安装节点 |
 |---------|---------|---------|
@@ -2125,7 +2126,7 @@ transport_url = rabbit://rabbitmq:000000@controller1:5672,controller2:5672,contr
 | Dashboard | 仪表板服务 | 控制节点 |
 | Cinder | 块存储服务 | 控制节点 + 存储节点 |
 
-### 后续学习建议
+#### 后续学习建议
 
 1. **深入理解架构**：学习OpenStack各组件之间的交互关系
 2. **高可用部署**：研究多控制节点的高可用架构方案

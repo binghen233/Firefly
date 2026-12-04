@@ -1,14 +1,15 @@
 ---
 title: Docker
-published: 2026-04-20 9:00:00
-updated: 2026-05-10 20:00:00
+description: "Docker 常用命令速查与实战笔记，涵盖镜像与容器操作、Dockerfile 编写、多阶段构建、Docker Compose 编排和卸载清理。"
+published: 2026-04-20 09:00:00+08:00
+updated: 2026-05-10 20:00:00+08:00
 category: Linux
 tags: [Linux, Docker]
 ---
 
 实例系统：CentOS7
 
-### Docker基础命令
+## Docker基础命令
 
 ```shell
 # 拉取镜像（如官方Nginx镜像）
@@ -27,7 +28,7 @@ docker build -t my-app .
 docker exec -it <容器ID> /bin/bash
 ```
 
-### 安装docker
+## 安装docker
 
 1. 卸载旧版本（可选，如果之前安装过，建议先清理干净）
 
@@ -86,7 +87,7 @@ sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
 
-### Dockerfile 编写指南
+## Dockerfile 编写指南
 
 Dockerfile 是用于定义镜像构建过程的脚本，常用指令如下：
 
@@ -103,7 +104,7 @@ Dockerfile 是用于定义镜像构建过程的脚本，常用指令如下：
 | `ARG` | 构建时变量 | `ARG VERSION=1.0` |
 | `VOLUME` | 创建挂载点 | `VOLUME /data` |
 
-#### Node.js 项目示例
+### Node.js 项目示例
 
 ```dockerfile
 FROM node:18-alpine AS builder
@@ -115,7 +116,7 @@ EXPOSE 3000
 CMD ["node", "server.js"]
 ```
 
-#### Python 项目示例
+### Python 项目示例
 
 ```dockerfile
 FROM python:3.11-slim
@@ -127,7 +128,7 @@ EXPOSE 8000
 CMD ["gunicorn", "app:app", "-b", "0.0.0.0:8000"]
 ```
 
-#### 多阶段构建示例
+### 多阶段构建示例
 
 ```dockerfile
 # 第一阶段：编译
@@ -144,11 +145,11 @@ EXPOSE 8080
 CMD ["/server"]
 ```
 
-### Docker Compose 使用指南
+## Docker Compose 使用指南
 
 Docker Compose 通过 `docker-compose.yml` 文件定义和运行多容器应用。
 
-#### 基础示例：Web + 数据库
+### 基础示例：Web + 数据库
 
 ```yaml
 version: "3.8"
@@ -178,7 +179,7 @@ volumes:
   db_data:
 ```
 
-#### 常用 Compose 命令
+### 常用 Compose 命令
 
 | 命令 | 说明 |
 |------|------|
@@ -190,7 +191,7 @@ volumes:
 | `docker compose build` | 重新构建镜像 |
 | `docker compose restart` | 重启所有服务 |
 
-### 卸载 docker
+## 卸载 docker
 
 删除安装包：
 
@@ -204,7 +205,7 @@ yum remove docker-ce
 rm -rf /var/lib/docker
 ```
 
-### 常用的 Docker 客户端命令：
+## 常用的 Docker 客户端命令：
 
 | **命令**              | **功能**                                         | **示例**                                   |
 | :-------------------- | :----------------------------------------------- | :----------------------------------------- |

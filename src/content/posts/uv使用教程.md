@@ -1,12 +1,12 @@
 ---
 title: uv 使用教程
-published: 2026-08-24 13:00:00
-updated: 2026-08-31 20:00:00
+description: "uv 使用教程：安装升级、管理 Python 版本与虚拟环境、项目依赖管理、包管理与缓存，以及从 pip/venv 迁移的完整指引。"
+published: 2026-08-24 13:00:00+08:00
+updated: 2026-08-31 20:00:00+08:00
 category: 编程语言
 tags: [Python]
 ---
 
-# uv 使用教程
 
 `uv` 是一个极速的 Python 包和项目管理工具，由 Astral 团队（Ruff 原班人马）开发，旨在替代 `pip` + `venv` + `pip-tools` 等传统工具链。它用 Rust 编写，性能远超同类工具，且与 `pyproject.toml` 深度集成，支持现代化的 Python 项目工作流。
 
@@ -19,6 +19,7 @@ tags: [Python]
 - **通过 pip 安装（需已有 Python）**：
   ```powershell
   pip install uv
+  ```
 
 - **Linux / macOS（推荐）**：
   ```bash

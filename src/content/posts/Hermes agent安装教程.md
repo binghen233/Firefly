@@ -1,11 +1,12 @@
 ---
 title: Hermes agent安装教程
-published: 2026-05-21 19:00:00
+description: "Nous Research 开源的 Hermes agent 安装教程，介绍它与 OpenClaw 的定位差异、官方与国内两种安装方式以及安装后的配置。"
+published: 2026-05-21 19:00:00+08:00
 category: AI工具教程
 tags: [AI, Hermes]
 ---
 
-# 简介
+## 简介
 
 Hermes agent由硅谷AI实验室 Nous Research 于2026年2月开源发布的一款具备**自我进化能力**的AI智能体框架。
 
@@ -18,7 +19,7 @@ Hermes agent由硅谷AI实验室 Nous Research 于2026年2月开源发布的一�
 - **OpenClaw（龙虾）**：像一个**执行力超强的管家**。它的技能需要人类预设或手动安装，行为非常稳定可控，适合处理步骤明确的批量任务，生态成熟，上手极快。
 - **Hermes（爱马仕）**：像一个**会动脑子的学徒/员工**。它强调从任务中自动“长出”能力，技能自动生成并迭代，拥有跨平台的长期记忆，适合需要长期积累和优化的复杂工作流。
 
-# 快速安装(官方)
+## 快速安装(官方)
 
 Linux、macOS、WSL2、Termux
 
@@ -32,7 +33,7 @@ Windows-测试版（不建议安装）
 iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1)
 ```
 
-# 快速安装(国内)
+## 快速安装(国内)
 
 如果访问不了外网或官方链接遇到网络问题可以用国内的链接
 使用中文社区维护的镜像版，优先走国内直链路线
@@ -52,7 +53,7 @@ curl -fsSL https://res1.hermesagent.org.cn/install.sh | bash
 irm https://res1.hermesagent.org.cn/install.ps1 | iex
 ```
 
-# 安装后操作
+## 安装后操作
 
 Linux、WSL2
 
@@ -84,7 +85,7 @@ hermes setup          # 或再次运行完整设置向导
 
 卸载：`hermes uninstall`
 
-# 拓展
+## 拓展
 
 图形界面（非官方）：[Hermes-web-ui](https://github.com/EKKOLearnAI/hermes-web-ui)
 

@@ -1,11 +1,11 @@
-﻿---
+---
 title: PowerShell 7 + Windows Terminal + Oh My Posh 终极美化配置指南
-published: 2026-7-19 22:00:00
+description: "PowerShell 7 + Windows Terminal + Oh My Posh 的终端美化方案，含高性能 profile 模板、异步加载、随机主题与图标乱码解决。"
+published: 2026-07-19 22:00:00+08:00
 category: Windows
 tags: [系统, Windows]
 ---
 
-# PowerShell 7 + Windows Terminal + Oh My Posh 终极美化配置指南
 
 这份配置方案专为最新环境打造，不仅解决了传统教程中常见的启动卡顿、图标乱码和配置失效问题，还引入了异步加载、随机主题切换和智能补全等进阶特性。它适用于 Windows Terminal、VS Code 及纯命令行环境，是一套兼顾美观、性能与稳定性的生产力级终端方案。
 

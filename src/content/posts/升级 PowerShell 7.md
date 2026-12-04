@@ -1,11 +1,11 @@
-﻿---
+---
 title: 升级 PowerShell 7
-published: 2026-7-19 22:00:00
+description: "把 Windows 自带的 PowerShell 5.x 升级到 PowerShell 7 的完整步骤，含 winget 与安装包两种方式以及常见问题排查。"
+published: 2026-07-19 22:00:00+08:00
 category: Windows
 tags: [系统, Windows]
 ---
 
-# 升级 PowerShell 7
 
 本文档用于将 Windows 自带的 PowerShell 5.x 升级到 PowerShell 7。
 

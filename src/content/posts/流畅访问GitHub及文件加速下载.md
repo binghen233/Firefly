@@ -1,13 +1,14 @@
 ---
 title: 流畅访问GitHub及文件加速下载
-published: 2026-6-23 23:00:00
+description: "国内访问 GitHub 的实用方案合集：Watt Toolkit、FastGithub 等加速工具的使用方法，以及文件下载加速渠道。"
+published: 2026-06-23 23:00:00+08:00
 category: 推荐
 tags: [GitHub]
 ---
 
 因为众所周知的原因，国内有的时候不能正常访问GitHub网站，下面总结一些免费、方便、流畅的访问方法。
 
-# 一、访问网站
+## 一、访问网站
 
 1. Watt Toolkit（瓦特工具箱）\
    官网地址：[瓦特工具箱(Steam++官网) - Watt Toolkit](https://steampp.net/)\
@@ -36,7 +37,7 @@ tags: [GitHub]
     <span>尽量不要启动多个代理软件，有可能会代理设置冲突。</span>
 </div>
 
-# 二、下载
+## 二、下载
 
 能访问就能下载，但有时候只需要下载或者克隆等，下面是一些GitHub高速下载的网站。
 

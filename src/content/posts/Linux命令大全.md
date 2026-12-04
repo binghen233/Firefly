@@ -1,7 +1,8 @@
 ---
 title: Linux命令大全
-published: 2024-12-26 12:20:00
-updated: 2026-05-10 20:00:00
+description: "Linux 常用命令分类速查手册，覆盖文件管理、文本处理、系统信息、网络、进程、权限、压缩、软件包管理与 systemd 服务。"
+published: 2024-12-26 12:20:00+08:00
+updated: 2026-05-10 20:00:00+08:00
 category: Linux
 tags: [系统, Linux]
 ---

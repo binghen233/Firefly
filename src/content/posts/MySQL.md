@@ -1,11 +1,11 @@
 ---
 title: MySQL
-published: 2025-03-17 21:00:00
-category: 编程
+description: "MySQL 从安装到进阶的系统笔记：用户与库表管理、数据类型、单表与多表查询、索引约束、事务与锁、视图存储过程及性能优化。"
+published: 2025-03-17 21:00:00+08:00
+category: 编程语言
 tags: [数据库, MySQL, SQL]
 ---
 
-# MySQL数据库
 
 ## 📋 目录
 

@@ -1,11 +1,11 @@
 ---
 title: Vibe Coding
-published: 2026-09-11 22:00:00
+description: "Vibe Coding（氛围编程）入门：用自然语言描述需求让 AI 生成并重构代码，介绍角色分工、典型工作流以及与传统开发的对比。"
+published: 2026-09-11 22:00:00+08:00
 category: AI
 tags: [AI]
 ---
 
-# Vibe Coding教程
 
 Vibe Coding（氛围编程）是不再从零写代码，而是通过自然语言描述需求，让 AI 帮你生成、修改、调试和重构代码。
 
@@ -17,7 +17,7 @@ Vibe Coding 不是**不会编程也能开发**，而是把**写代码**升级为
 
 ![](./images/vibe-coding_1.avif)
 
-### 核心概念
+## 核心概念
 
 在传统编程中，开发者需要花费大量时间记忆语法规则、查阅文档以及编写每一行代码。
 

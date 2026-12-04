@@ -1,11 +1,12 @@
 ---
 title: CSS知识点
-published: 2025-01-14 20:00:00
+description: "CSS 系统学习笔记：引入方式、各类选择器与优先级、字体与文本属性、盒子模型、Flex 与 Grid 布局、过渡动画和媒体查询。"
+published: 2025-01-14 20:00:00+08:00
 category: Web前端开发
 tags: [Web, html, CSS]
 ---
 
-# CSS简介
+## CSS简介
 
 ### CSS概念
 
@@ -36,7 +37,7 @@ CSS规则是由两个主要的部分构成：选择器，以及一条或多条�
 </style>
 ```
 
-# CSS引入方式
+## CSS引入方式
 
 ### 内联样式(行内样式)
 
@@ -84,7 +85,7 @@ Style属性可以包含任何CSS属性。
 <link rel="stylesheet" type="text/css" href="xxx.css">
 ```
 
-# 选择器
+## 选择器
 
 CSS语法 规则由两个主要的部分构成：选择器，以及一条或多条声明(样式)
 
@@ -197,7 +198,7 @@ id选择器的权重为：100
 
 优先级从高到低：行内样式 > ID选择器 > 类选择器 > 元素选择器
 
-# 字体属性
+## 字体属性
 
 CSS字体属性定义字体，颜色、大小、加粗、字体样式
 
@@ -255,7 +256,7 @@ p {font-weight: 900;}
 p {font-family:"Microsoft YaHei";}	/*微软雅黑*/
 ```
 
-# 背景属性
+## 背景属性
 
 CSS背景属性主要由以下几个
 
@@ -354,7 +355,7 @@ CSS背景属性主要由以下几个
 | center bottom | 中下                                                         |
 | x% y%         | 第一个值是水平位置，第二个值是垂直位置，左上角是0% 0%，右下角是100% 100% 。如果只指定了一个值，其他值默认是50%，默认是0% 0% |
 
-# 文本属性
+## 文本属性
 
 ### text-align属性
 
@@ -408,7 +409,7 @@ p {text-indent: 50px;}
 
 提示：负值时允许的。如果值时负数，将第一行左缩进。
 
-# 表格属性
+## 表格属性
 
 使用CSS可以使HTML表格更美观
 
@@ -473,7 +474,7 @@ table, td, th {border:1px solid green;}
 td {background-color:green; color:white;}
 ```
 
-# 关系选择器
+## 关系选择器
 
 ### 关系选择器分类
 
@@ -592,7 +593,7 @@ h1~p {
 }
 ```
 
-# CSS盒子模型
+## CSS盒子模型
 
 ### 概念
 
@@ -618,7 +619,7 @@ div{
 }
 ```
 
-# 弹性盒子模型(flex box)
+## 弹性盒子模型(flex box)
 
 ### 定义
 
@@ -715,13 +716,13 @@ flex-direction: row | row-reverse | column | column-reverse
 
 > 📌 Flexbox 完整指南见本章末尾 [Flexbox 完整指南](#flexbox-完整指南) 部分。
 
-# 伪类选择器
+## 伪类选择器
 
 伪类用于选择元素的特定状态或位置。
 
-## 常见伪类
+### 常见伪类
 
-### 动态伪类
+#### 动态伪类
 
 ```css
 /* 未访问的链接 */
@@ -752,7 +753,7 @@ a:active {
 }
 ```
 
-### 结构伪类
+#### 结构伪类
 
 ```css
 /* 第一个子元素 */
@@ -796,7 +797,7 @@ p:last-of-type {
 }
 ```
 
-### 表单伪类
+#### 表单伪类
 
 ```css
 /* 启用状态 */
@@ -841,7 +842,7 @@ input:read-only {
 }
 ```
 
-### 否定伪类
+#### 否定伪类
 
 ```css
 /* 不是 p 元素的元素 */
@@ -857,7 +858,7 @@ li:not(:first-child) {
 
 ---
 
-# 伪元素选择器
+## 伪元素选择器
 
 伪元素用于选择元素的特定部分并添加样式。
 
@@ -902,11 +903,11 @@ input::placeholder {
 
 ---
 
-# CSS 过渡（Transition）
+## CSS 过渡（Transition）
 
 过渡允许 CSS 属性值在一定时间内平滑变化。
 
-## 基本语法
+### 基本语法
 
 ```css
 .box {
@@ -924,7 +925,7 @@ input::placeholder {
 }
 ```
 
-## 过渡属性详解
+### 过渡属性详解
 
 ```css
 .element {
@@ -945,7 +946,7 @@ input::placeholder {
 }
 ```
 
-## 时间函数
+### 时间函数
 
 | 值 | 描述 |
 |-----|------|
@@ -958,11 +959,11 @@ input::placeholder {
 
 ---
 
-# CSS 动画（Animation）
+## CSS 动画（Animation）
 
 动画允许元素逐渐从一种样式变为另一种样式。
 
-## 关键帧动画
+### 关键帧动画
 
 ```css
 /* 定义动画 */
@@ -986,7 +987,7 @@ input::placeholder {
 }
 ```
 
-## 复杂动画
+### 复杂动画
 
 ```css
 @keyframes bounce {
@@ -1003,7 +1004,7 @@ input::placeholder {
 }
 ```
 
-## 动画属性
+### 动画属性
 
 ```css
 .element {
@@ -1038,11 +1039,11 @@ input::placeholder {
 
 ---
 
-# 媒体查询（Media Queries）
+## 媒体查询（Media Queries）
 
 媒体查询使网页能够针对不同设备和屏幕尺寸应用不同的样式。
 
-## 基本语法
+### 基本语法
 
 ```css
 /* 针对小屏幕（手机） */
@@ -1070,7 +1071,7 @@ input::placeholder {
 }
 ```
 
-## 常见断点
+### 常见断点
 
 ```css
 /* 超小屏幕（手机，< 576px） */
@@ -1089,7 +1090,7 @@ input::placeholder {
 @media (min-width: 1200px) { }
 ```
 
-## 响应式设计示例
+### 响应式设计示例
 
 ```css
 /* 移动端优先 */
@@ -1132,9 +1133,9 @@ input::placeholder {
 
 ---
 
-# Position 定位
+## Position 定位
 
-## 定位类型
+### 定位类型
 
 ```css
 /* 静态定位（默认） */
@@ -1176,7 +1177,7 @@ input::placeholder {
 
 ---
 
-# Display 属性
+## Display 属性
 
 ```css
 /* 块级元素 */
@@ -1212,7 +1213,7 @@ input::placeholder {
 
 ---
 
-# Box-sizing 属性
+## Box-sizing 属性
 
 ```css
 /* 标准盒模型（width = content） */
@@ -1235,7 +1236,7 @@ input::placeholder {
 
 ---
 
-# CSS Grid 布局基础
+## CSS Grid 布局基础
 
 ```css
 .container {
@@ -1258,7 +1259,7 @@ input::placeholder {
 
 ---
 
-# CSS 变量（自定义属性）
+## CSS 变量（自定义属性）
 
 ```css
 :root {
@@ -1284,9 +1285,9 @@ input::placeholder {
 
 ---
 
-# Flexbox 完整指南
+## Flexbox 完整指南
 
-## justify-content 属性（已完成文档中断部分）
+### justify-content 属性（已完成文档中断部分）
 
 justify-content 属性定义弹性项目在主轴上的对齐方式。
 
@@ -1302,7 +1303,7 @@ justify-content 属性定义弹性项目在主轴上的对齐方式。
 }
 ```
 
-## align-items 属性
+### align-items 属性
 
 align-items 属性定义弹性项目在交叉轴上的对齐方式。
 
@@ -1317,7 +1318,7 @@ align-items 属性定义弹性项目在交叉轴上的对齐方式。
 }
 ```
 
-## align-content 属性
+### align-content 属性
 
 align-content 属性定义多行弹性项目在交叉轴上的对齐方式（仅在多行时有效）。
 
@@ -1334,7 +1335,7 @@ align-content 属性定义多行弹性项目在交叉轴上的对齐方式（仅
 }
 ```
 
-## flex-wrap 属性
+### flex-wrap 属性
 
 flex-wrap 属性定义弹性项目是否换行。
 
@@ -1347,7 +1348,7 @@ flex-wrap 属性定义弹性项目是否换行。
 }
 ```
 
-## flex-flow 属性
+### flex-flow 属性
 
 flex-flow 属性是 flex-direction 和 flex-wrap 的简写。
 
@@ -1360,9 +1361,9 @@ flex-flow 属性是 flex-direction 和 flex-wrap 的简写。
 }
 ```
 
-## 子元素（项目）属性
+### 子元素（项目）属性
 
-### order 属性
+#### order 属性
 
 order 属性定义项目的排列顺序，数值越小越靠前。
 
@@ -1380,7 +1381,7 @@ order 属性定义项目的排列顺序，数值越小越靠前。
 }
 ```
 
-### flex-grow 属性
+#### flex-grow 属性
 
 flex-grow 属性定义项目的放大比例。
 
@@ -1398,7 +1399,7 @@ flex-grow 属性定义项目的放大比例。
 }
 ```
 
-### flex-shrink 属性
+#### flex-shrink 属性
 
 flex-shrink 属性定义项目的缩小比例。
 
@@ -1412,7 +1413,7 @@ flex-shrink 属性定义项目的缩小比例。
 }
 ```
 
-### flex-basis 属性
+#### flex-basis 属性
 
 flex-basis 属性定义项目分配多余空间之前的默认大小。
 
@@ -1424,7 +1425,7 @@ flex-basis 属性定义项目分配多余空间之前的默认大小。
 }
 ```
 
-### flex 属性
+#### flex 属性
 
 flex 属性是 flex-grow、flex-shrink 和 flex-basis 的简写。
 
@@ -1438,7 +1439,7 @@ flex 属性是 flex-grow、flex-shrink 和 flex-basis 的简写。
 }
 ```
 
-### align-self 属性
+#### align-self 属性
 
 align-self 属性允许单个项目有自己的对齐方式（覆盖 align-items）。
 
@@ -1453,9 +1454,9 @@ align-self 属性允许单个项目有自己的对齐方式（覆盖 align-items
 }
 ```
 
-## Flexbox 实用示例
+### Flexbox 实用示例
 
-### 水平垂直居中
+#### 水平垂直居中
 
 ```css
 .center-container {
@@ -1466,7 +1467,7 @@ align-self 属性允许单个项目有自己的对齐方式（覆盖 align-items
 }
 ```
 
-### 圣杯布局（三列布局）
+#### 圣杯布局（三列布局）
 
 ```css
 .holy-grail {
@@ -1493,7 +1494,7 @@ align-self 属性允许单个项目有自己的对齐方式（覆盖 align-items
 }
 ```
 
-### 导航栏布局
+#### 导航栏布局
 
 ```css
 .navbar {
@@ -1514,7 +1515,7 @@ align-self 属性允许单个项目有自己的对齐方式（覆盖 align-items
 }
 ```
 
-### 等间距卡片布局
+#### 等间距卡片布局
 
 ```css
 .card-container {
@@ -1530,7 +1531,7 @@ align-self 属性允许单个项目有自己的对齐方式（覆盖 align-items
 }
 ```
 
-### 响应式侧边栏
+#### 响应式侧边栏
 
 ```css
 .layout {

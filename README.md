@@ -218,6 +218,9 @@ comment: true    # 是否允许评论
 ---
 ```
 
+> `published` / `updated` 若写到时分秒，请带上时区偏移（如 `2025-01-14 20:00:00+08:00`）。
+> 不带偏移时 YAML 会按 UTC 解析，再按 `siteConfig.timezone`（`Asia/Shanghai`）格式化，页面上会多出 8 小时、日期可能顺延一天。只写 `YYYY-MM-DD` 则按纯日历日期原样显示，不受影响。
+
 ## 动态
 
 动态文件保存在 `src/content/dynamic/` 中，一个 Markdown 文件对应一条动态。可以使用快捷命令创建：

@@ -1,6 +1,7 @@
 ---
 title: "Debian 中文乱码排查实录：cat 正常但 nano/vi 乱码的完整解决过程"
-published: 2026-11-16 00:00:00
+description: "Debian Trixie 上 cat 正常但 nano/vi 中文乱码的完整排查记录，根因是 locale 被多处覆盖为 C，附一个可复用的排查脚本。"
+published: 2026-11-16 00:00:00+08:00
 category: Linux
 tags: [Debian, Linux, locale, 中文乱码, 运维]
 ---

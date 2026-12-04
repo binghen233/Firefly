@@ -1,9 +1,10 @@
 ---
 title: 智能合约开发solidity
-published: 2026-01-03 11:00:00
+description: "Solidity 智能合约开发笔记：数据类型、变量作用域、函数可见性、事件与修饰器，以及 ERC20 / ERC721 标准与 Gas 优化。"
+published: 2026-01-03 11:00:00+08:00
 category: 编程语言
+tags: [区块链, Solidity, Web3]
 ---
-# 智能合约开发solidity
 
 Solidity 是一种**高级、面向合约的编程语言**，专为在 **以太坊虚拟机（EVM）**  上开发智能合约而设计。它由以太坊核心开发者于 2014 年提出，并于 2015 年正式推出，现已成为构建去中心化应用（DApps）、代币（如 ERC-20、ERC-721）、DAO、DeFi 协议等区块链应用的**主流语言**。
 

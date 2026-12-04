@@ -1,11 +1,12 @@
 ---
 title: HTML5知识点
-published: 2025-01-12 16:00:00
+description: "HTML5 从入门到进阶笔记：文档骨架、常用标签、路径与超链接、列表表格、表单元素，以及语义化标签、Canvas 与本地存储。"
+published: 2025-01-12 16:00:00+08:00
 category: Web前端开发
 tags: [Web, html]
 ---
 
-# HTML5介绍
+## HTML5介绍
 
 HTML5是用来描述网页的一种语言，被称为超文本标记语言。用HTML5编写的文件，后缀以`.html`结尾
 
@@ -18,7 +19,7 @@ HTML是一种标记语言，标记语言是一套标记标签。
 1. 双标签，例如：`<html></html>`
 2. 单标签，例如：`<img>`
 
-# HTML5的DOCTYPE声明
+## HTML5的DOCTYPE声明
 
 DOCTYPE是document type(文档类型)的缩写。`<!DOCTYPE html>`是H5的声明位于文档的最前面，处于标签之前。它是网页必备的组成部分，避免浏览器的怪异模式。
 
@@ -26,7 +27,7 @@ DOCTYPE是document type(文档类型)的缩写。`<!DOCTYPE html>`是H5的声明
 <!DOCTYPE html>
 ```
 
-# HTML5基本骨架
+## HTML5基本骨架
 
 ### html标签
 
@@ -106,7 +107,7 @@ meta标签用来描述一个HTML网页文档的属性，关键词等，例如：
 </html>
 ```
 
-# 标题
+## 标题
 
 ### 标题介绍与应用
 
@@ -145,7 +146,7 @@ meta标签用来描述一个HTML网页文档的属性，关键词等，例如：
 <h1 align="center">文字居中</h1>
 ```
 
-# 段落、换行、水平线
+## 段落、换行、水平线
 
 ### 段落
 
@@ -180,7 +181,7 @@ meta标签用来描述一个HTML网页文档的属性，关键词等，例如：
 3. size：设置水平线的高度
 4. align：设置水平线的对齐方式(默认是居中)，可选择`left | right`
 
-# 图片
+## 图片
 
 网站中最多的元素，正常来讲是图片
 
@@ -198,7 +199,7 @@ meta标签用来描述一个HTML网页文档的属性，关键词等，例如：
 4. height：规定图像的高度
 5. title：鼠标悬停在图片上给予提示
 
-# 路径详解
+## 路径详解
 
 ### 绝对路径
 
@@ -224,7 +225,7 @@ E:\img\1.png
 
 网络中的具体地址：`https:\\......`
 
-# 超文本链接
+## 超文本链接
 
 ### 超链接描述
 
@@ -254,7 +255,7 @@ HTML使用标签`<a>`来设置超文本链接
 
 当把鼠标指针移动到网页中的某个链接上时，箭头会变成一个小手。
 
-# 文本
+## 文本
 
 ### 常用文本标签
 
@@ -271,7 +272,7 @@ HTML使用标签`<a>`来设置超文本链接
 >
 > 常用文本标签和段落时不同的，段落代表一段文本，而文本标签一般表示文本词汇。
 
-# 列表
+## 列表
 
 ### 有序列表
 
@@ -334,7 +335,7 @@ type属性
 >
 > 快速生成ul+li的布局：ul>li\*3 (数字根据自己的需要的li数量修改)
 
-# 表格
+## 表格
 
 ### 表格组成和特点
 
@@ -378,7 +379,7 @@ type属性
 1. 水平合并：colspan(保留左边，删除右边)
 2. 垂直合并：rowspan(保留上面，删除下边)
 
-# Form表单
+## Form表单
 
 表单在Web网页中用来给用户填写信息，从而能采集用户信息，使网页具有交互的功能。
 
@@ -459,7 +460,7 @@ method中Get和Post的区别
 </form>
 ```
 
-# 块元素与行内元素(内联元素)
+## 块元素与行内元素(内联元素)
 
 HTML5出现之前，经常把元素按照块级元素和内联元素来区分。
 
@@ -485,7 +486,7 @@ HTML5出现之前，经常把元素按照块级元素和内联元素来区分。
 
 > button、img、input等
 
-# HTML5新增标签
+## HTML5新增标签
 
 HTML5是HTML最新的修订版本，2014年10月由万维网联盟(W3C)完成标准制定
 
@@ -493,7 +494,7 @@ HTML5是HTML最新的修订版本，2014年10月由万维网联盟(W3C)完成标
 
 但是这样的布局方式不仅使我们的文档结构不够清晰，而且**不利于搜索引擎爬虫对我们页面的爬取(不利于SEO)**。为了解决上述缺点，HTML5 新增了很多新的语义化标签
 
-# 扩展知识
+## 扩展知识
 
 div容器元素，夜市页面中见到的最多的元素
 
@@ -531,9 +532,9 @@ HTML5新标签
 6. `<article></article>`代表一个独立的、完整的相关内容块，例如一篇完整的论坛帖子，一个博客文章，一个用户评论等
 
 
-# HTML5 表单新特性
+## HTML5 表单新特性
 
-## 新增 input 类型
+### 新增 input 类型
 
 HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验：
 
@@ -566,7 +567,7 @@ HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验�
 <input type="range" name="points" min="0" max="100">
 ```
 
-## 新增表单属性
+### 新增表单属性
 
 ```html
 <!-- 自动聚焦 -->
@@ -593,9 +594,9 @@ HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验�
 
 ---
 
-# HTML5 语义化标签详解
+## HTML5 语义化标签详解
 
-## 主要语义化标签
+### 主要语义化标签
 
 | 标签 | 描述 | 使用场景 |
 |------|------|----------|
@@ -613,7 +614,7 @@ HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验�
 | `<progress>` | 进度条 | 文件上传、任务进度 |
 | `<meter>` | 标量测量 | 磁盘使用率、评分 |
 
-## 语义化标签示例
+### 语义化标签示例
 
 ```html
 <!DOCTYPE html>
@@ -665,9 +666,9 @@ HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验�
 
 ---
 
-# HTML5 多媒体标签
+## HTML5 多媒体标签
 
-## 视频标签
+### 视频标签
 
 ```html
 <video width="640" height="480" controls autoplay loop muted>
@@ -677,7 +678,7 @@ HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验�
 </video>
 ```
 
-### video 属性
+#### video 属性
 
 | 属性 | 值 | 描述 |
 |------|-----|------|
@@ -689,7 +690,7 @@ HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验�
 | poster | URL | 封面图片 |
 | width/height | 像素 | 宽高 |
 
-## 音频标签
+### 音频标签
 
 ```html
 <audio controls>
@@ -701,7 +702,7 @@ HTML5 新增了多种 input 类型，提供更好的输入验证和用户体验�
 
 ---
 
-# HTML5 Canvas 基础
+## HTML5 Canvas 基础
 
 Canvas 用于通过 JavaScript 绘制图形：
 
@@ -730,9 +731,9 @@ Canvas 用于通过 JavaScript 绘制图形：
 
 ---
 
-# HTML5 本地存储
+## HTML5 本地存储
 
-## localStorage（永久存储）
+### localStorage（永久存储）
 
 ```javascript
 // 存储数据
@@ -748,7 +749,7 @@ localStorage.removeItem("username");
 localStorage.clear();
 ```
 
-## sessionStorage（会话存储）
+### sessionStorage（会话存储）
 
 ```javascript
 // 存储数据
@@ -763,11 +764,11 @@ sessionStorage.removeItem("key");
 
 ---
 
-# HTML5 可访问性（ARIA）
+## HTML5 可访问性（ARIA）
 
 ARIA（Accessible Rich Internet Applications）用于增强网页的可访问性，帮助残障用户（如视障者）使用辅助技术访问网页。
 
-## 常用 ARIA 属性
+### 常用 ARIA 属性
 
 ```html
 <!-- aria-label：为元素提供可访问的名称（屏外可见） -->
@@ -789,7 +790,7 @@ ARIA（Accessible Rich Internet Applications）用于增强网页的可访问性
 <div role="alert">错误提示</div>
 ```
 
-## 常见 role 值
+### 常见 role 值
 
 | Role | 用途 |
 |------|------|
@@ -802,7 +803,7 @@ ARIA（Accessible Rich Internet Applications）用于增强网页的可访问性
 | `tabpanel` | 选项卡面板 |
 | `button` | 可点击按钮（非 `<button>` 元素） |
 
-## 无障碍最佳实践
+### 无障碍最佳实践
 
 1. **使用语义化 HTML 标签**（优先于 ARIA）
 2. **所有图片添加 `alt` 属性**
@@ -829,7 +830,7 @@ ARIA（Accessible Rich Internet Applications）用于增强网页的可访问性
 
 ---
 
-# HTML5 新特性总结
+## HTML5 新特性总结
 
 1. **语义化标签**：header、nav、main、article、section、aside、footer 等
 2. **表单增强**：新的 input 类型、表单验证、自动聚焦
