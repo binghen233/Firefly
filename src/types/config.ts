@@ -57,6 +57,10 @@ export type {
 	SponsorItem,
 	SponsorMethod,
 } from "./sponsorConfig";
+export type {
+	VisitorConfig,
+	VisitorCountProvider,
+} from "./visitorConfig";
 
 // 响应式图像布局类型
 export type ResponsiveImageLayout = "constrained" | "full-width" | "none";

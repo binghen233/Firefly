@@ -452,6 +452,8 @@ export const es: Translation = {
 	[Key.siteStatsCategoryCount]: "Categorías",
 	[Key.siteStatsTagCount]: "Etiquetas",
 	[Key.siteStatsTotalWords]: "Total de palabras",
+	[Key.siteStatsVisitors]: "Visitantes",
+	[Key.siteStatsPageViews]: "Páginas vistas",
 	[Key.siteStatsRunningDays]: "Días en línea",
 	[Key.siteStatsLastUpdate]: "Última actividad",
 	[Key.siteStatsDaysAgo]: "{days} días atrás",

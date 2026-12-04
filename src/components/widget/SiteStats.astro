@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import WidgetLayout from "@/components/common/WidgetLayout.astro";
-import { siteConfig } from "@/config";
+import { siteConfig, visitorConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import type { WidgetComponentConfig } from "@/types/config";
@@ -15,6 +15,18 @@ interface Props {
 	class?: string;
 	style?: string;
 	widgetConfig?: WidgetComponentConfig;
+}
+
+interface StatItem {
+	icon: string;
+	label: string;
+	value: number;
+	formatted?: boolean;
+	suffix?: string;
+	dynamic?: boolean;
+	id?: string;
+	// 标记为访客量行：默认隐藏，取到数据后才显示
+	visitor?: boolean;
 }
 
 const { class: className, style, widgetConfig } = Astro.props;
@@ -70,7 +82,16 @@ const lastPostDate = lastActivityDate ? lastActivityDate.toISOString() : null;
 
 const todayText = i18n(I18nKey.today);
 
-const stats = [
+// 访客量：使用不蒜子（busuanzi）提供的 site_uv / site_pv
+// 该接口要求请求带 Referer，且无 CORS 头，因此浏览器端只能用 JSONP 读取，
+// 取到数据后再填充。失败或超时则不显示这两行，避免出现「0 访客」的假象。
+const visitorEnabled = visitorConfig.enable !== false;
+const showVisitorUv = visitorEnabled && visitorConfig.showUv !== false;
+const showVisitorPv = visitorEnabled && visitorConfig.showPv !== false;
+const visitorProvider = visitorConfig.provider ?? "busuanzi";
+const visitorTimeout = visitorConfig.timeout ?? 8000;
+
+const stats: StatItem[] = [
 	{
 		icon: "material-symbols:article-outline",
 		label: i18n(I18nKey.siteStatsPostCount),
@@ -109,12 +130,41 @@ const stats = [
 		id: "last-update",
 	},
 ];
+
+// 访客量两行追加在末尾：默认隐藏，由客户端脚本取到数值后显示
+if (showVisitorUv) {
+	stats.push({
+		icon: "material-symbols:group-outline",
+		label: i18n(I18nKey.siteStatsVisitors),
+		value: 0,
+		formatted: true,
+		dynamic: true,
+		id: "visitor-uv",
+		visitor: true,
+	});
+}
+
+if (showVisitorPv) {
+	stats.push({
+		icon: "material-symbols:visibility-outline",
+		label: i18n(I18nKey.siteStatsPageViews),
+		value: 0,
+		formatted: true,
+		dynamic: true,
+		id: "visitor-pv",
+		visitor: true,
+	});
+}
 ---
 
 <WidgetLayout name={i18n(I18nKey.siteStats)} showTitle={showTitle} id="site-stats" class={className} style={style}>
   <div class="flex flex-col gap-2">
     {stats.map((stat) => (
-      <div class="flex items-center justify-between px-3 py-1.5">
+      <div
+        class="flex items-center justify-between px-3 py-1.5"
+        data-stat-row={stat.id}
+        style={stat.visitor ? "display: none" : undefined}
+      >
         <div class="flex items-center gap-2.5">
           <div class="text-(--primary) text-xl">
             <Icon name={stat.icon} />
@@ -141,7 +191,7 @@ const stats = [
   </div>
 </WidgetLayout>
 
-<script is:inline define:vars={{ siteStartDate, lastPostDate, todayText }}>
+<script is:inline define:vars={{ siteStartDate, lastPostDate, todayText, visitorEnabled, showVisitorUv, showVisitorPv, visitorProvider, visitorTimeout }}>
   function updateDynamicStats() {
     const today = new Date();
 
@@ -178,15 +228,95 @@ const stats = [
     }
   }
 
+  // 访客量：状态挂在 window 上，Swup 切页重跑本脚本时复用，
+  // 避免每次导航都重新请求不蒜子（那会让 PV 虚增）。
+  function getVisitorData() {
+    return window.__siteStatsVisitorData || null;
+  }
+
+  function renderVisitorStats() {
+    const data = getVisitorData();
+    if (!data) return;
+    const pairs = [
+      ["visitor-uv", showVisitorUv, data.site_uv],
+      ["visitor-pv", showVisitorPv, data.site_pv],
+    ];
+    pairs.forEach(([id, enabled, value]) => {
+      if (!enabled || typeof value !== "number") return;
+      const valueElements = document.querySelectorAll('[data-stat-id="' + id + '"]');
+      if (!valueElements.length) return;
+      valueElements.forEach((element) => {
+        element.textContent = value.toLocaleString();
+      });
+      document.querySelectorAll('[data-stat-row="' + id + '"]').forEach((row) => {
+        row.style.display = "";
+      });
+    });
+  }
+
+  function fetchVisitorStats() {
+    if (!visitorEnabled || (!showVisitorUv && !showVisitorPv)) return;
+    // 已有数据（或已有请求在飞）就直接复用
+    if (getVisitorData()) {
+      renderVisitorStats();
+      return;
+    }
+    if (window.__siteStatsVisitorLoading) return;
+    window.__siteStatsVisitorLoading = true;
+
+    // 不蒜子该接口要求带 Referer 且没有 CORS 头，只能走 JSONP
+    const callbackName = "busuanziCallback_" + Math.random().toString(36).slice(2);
+    const script = document.createElement("script");
+    let settled = false;
+
+    const cleanup = () => {
+      window.__siteStatsVisitorLoading = false;
+      delete window[callbackName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    };
+
+    window[callbackName] = (data) => {
+      settled = true;
+      window.__siteStatsVisitorData = data || null;
+      cleanup();
+      renderVisitorStats();
+    };
+
+    script.referrerPolicy = "no-referrer-when-downgrade";
+    // 目前只有不蒜子一个数据源，后续可在此扩展
+    const providerEndpoints = {
+      busuanzi: "https://busuanzi.ibruce.info/busuanzi",
+    };
+    const endpoint = providerEndpoints[visitorProvider] || providerEndpoints.busuanzi;
+    script.src = endpoint + "?jsonpCallback=" + callbackName;
+
+    script.onerror = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+    };
+
+    setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+    }, visitorTimeout);
+
+    document.head.appendChild(script);
+  }
+
   // 页面加载时更新
   updateDynamicStats();
+  fetchVisitorStats();
 
   // 防止 Swup 切页重跑脚本时重复注册监听器
   if (!window.__siteStatsInit) {
     window.__siteStatsInit = true;
-    // 页面切换时重新更新
     document.addEventListener("swup:contentReplaced", () => {
-      setTimeout(updateDynamicStats, 100);
+      setTimeout(() => {
+        updateDynamicStats();
+        renderVisitorStats();
+      }, 100);
     });
   }
 </script>
