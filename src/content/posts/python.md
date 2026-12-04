@@ -1605,9 +1605,9 @@ todo.show_tasks()
 
 ---
 
-## 11. 重要进阶主题
+## 12. 重要进阶主题
 
-### 11.1 装饰器（Decorator）
+### 12.1 装饰器（Decorator）
 
 装饰器是一种高阶函数，可以在不修改原函数代码的情况下为其添加额外功能。
 
@@ -1648,7 +1648,7 @@ def say_hello():
 say_hello()  # 打印 3 次
 ```
 
-### 11.2 生成器（Generator）与迭代器（Iterator）
+### 12.2 生成器（Generator）与迭代器（Iterator）
 
 生成器使用 `yield` 关键字，可以逐个产生值，节省内存。
 
@@ -1677,7 +1677,7 @@ for n in fibonacci(100):
     print(n, end=" ")  # 0 1 1 2 3 5 8 13 21 34 55 89
 ```
 
-### 11.3 类型提示（Type Hints）
+### 12.3 类型提示（Type Hints）
 
 Python 3.5+ 支持类型注解，提高代码可读性和可维护性。
 
@@ -1704,7 +1704,7 @@ def scale_vector(v: Vector, factor: float) -> Vector:
     return [x * factor for x in v]
 ```
 
-### 11.4 异步编程（async/await）
+### 12.4 异步编程（async/await）
 
 Python 3.5+ 支持 `async`/`await` 异步编程，适合 I/O 密集型任务。
 
@@ -1750,7 +1750,7 @@ async def use_resource():
         await res.work()
 ```
 
-### 11.5 上下文管理器（with 语句）
+### 12.5 上下文管理器（with 语句）
 
 上下文管理器用于资源的获取和释放，最常用于文件操作。
 

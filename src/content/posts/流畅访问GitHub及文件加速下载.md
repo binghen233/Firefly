@@ -20,22 +20,8 @@ tags: [GitHub]
    清华镜像地址：[清华大学云盘](https://cloud.tsinghua.edu.cn/d/df482a15afb64dfeaff8/)\
    专门解决Github打不开、头像无法加载、git-push、git-clone失败等问题
 
-<div style="
-    background-color: #f0fdf4; /* 浅绿色背景 */
-    border-left: 4px solid #22c55e; /* 左侧深绿色竖线 */
-    padding: 16px;
-    margin: 10px 0;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    color: #166534; /* 深绿色文字 */
-    font-family: sans-serif;
-">
-    <!-- 灯泡图标 (SVG) -->
-    <span style="margin-right: 12px; font-size: 20px;">💡</span>
-    <!-- 文字内容 -->
-    <span>尽量不要启动多个代理软件，有可能会代理设置冲突。</span>
-</div>
+> [!TIP] 💡 注意事项
+> 尽量不要启动多个代理软件，有可能会代理设置冲突。
 
 ## 二、下载
 

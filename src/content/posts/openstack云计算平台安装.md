@@ -690,7 +690,7 @@ openstack endpoint create --region RegionOne glance internal http://controller:9
 openstack endpoint create --region RegionOne glance admin http://controller:9292
 ```
 
-### 4.2.7 上传测试镜像
+#### 4.2.7 上传测试镜像
 
 下载测试镜像：
 ```bash
@@ -712,14 +712,14 @@ openstack image list
 ll /var/lib/glance/images/
 ```
 
-## 4.3 放置服务（Placement）
+### 4.3 放置服务（Placement）
 
-### 4.3.1 安装Placement
+#### 4.3.1 安装Placement
 ```bash
 yum -y install openstack-placement-api
 ```
 
-### 4.3.2 创建数据库
+#### 4.3.2 创建数据库
 ```bash
 mysql -uroot -p000000
 ```
@@ -731,7 +731,7 @@ GRANT ALL PRIVILEGES ON placement.* TO 'placement'@'localhost' IDENTIFIED BY '00
 GRANT ALL PRIVILEGES ON placement.* TO 'placement'@'%' IDENTIFIED BY '000000';
 ```
 
-### 4.3.3 配置Placement
+#### 4.3.3 配置Placement
 ```bash
 cp /etc/placement/placement.conf /etc/placement/placement.bak
 grep -Ev '^$|#' /etc/placement/placement.bak > /etc/placement/placement.conf
@@ -758,12 +758,12 @@ password = 000000
 connection = mysql+pymysql://placement:000000@controller/placement
 ```
 
-### 4.3.4 初始化数据库
+#### 4.3.4 初始化数据库
 ```bash
 su placement -s /bin/sh -c "placement-manage db sync"
 ```
 
-### 4.3.5 创建Placement用户
+#### 4.3.5 创建Placement用户
 ```bash
 source admin-login
 
@@ -771,7 +771,7 @@ openstack user create --domain default --password 000000 placement
 openstack role add --project project --user placement admin
 ```
 
-### 4.3.6 创建服务端点
+#### 4.3.6 创建服务端点
 ```bash
 openstack service create --name placement placement
 
@@ -780,7 +780,7 @@ openstack endpoint create --region RegionOne placement internal http://controlle
 openstack endpoint create --region RegionOne placement admin http://controller:8778
 ```
 
-### 4.3.7 重启服务
+#### 4.3.7 重启服务
 ```bash
 systemctl restart httpd
 ```
@@ -791,9 +791,9 @@ netstat -tnlup | grep 8778
 curl http://controller:8778
 ```
 
-## 4.4 计算服务（Nova）
+### 4.4 计算服务（Nova）
 
-### 4.4.1 控制节点安装
+#### 4.4.1 控制节点安装
 
 安装Nova软件包：
 ```bash
@@ -801,7 +801,7 @@ yum -y install openstack-nova-api openstack-nova-conductor \
   openstack-nova-scheduler openstack-nova-novncproxy
 ```
 
-### 4.4.2 创建数据库
+#### 4.4.2 创建数据库
 ```bash
 mysql -uroot -p000000
 ```
@@ -820,7 +820,7 @@ GRANT ALL PRIVILEGES ON nova_cell0.* TO 'nova'@'localhost' IDENTIFIED BY '000000
 GRANT ALL PRIVILEGES ON nova_cell0.* TO 'nova'@'%' IDENTIFIED BY '000000';
 ```
 
-### 4.4.3 配置Nova
+#### 4.4.3 配置Nova
 ```bash
 cp /etc/nova/nova.conf /etc/nova/nova.bak
 grep -Ev '^$|#' /etc/nova/nova.bak > /etc/nova/nova.conf
@@ -879,7 +879,7 @@ server_proxyclient_address = $my_ip
 novncproxy_base_url = http://controller:6080/vnc_auto.html
 ```
 
-### 4.4.4 初始化数据库
+#### 4.4.4 初始化数据库
 ```bash
 su nova -s /bin/sh -c "nova-manage api_db sync"
 su nova -s /bin/sh -c "nova-manage cell_v2 create_cell --name=cell1"
@@ -892,7 +892,7 @@ su nova -s /bin/sh -c "nova-manage db sync"
 nova-manage cell_v2 list_cells
 ```
 
-### 4.4.5 创建Nova用户
+#### 4.4.5 创建Nova用户
 ```bash
 source admin-login
 
@@ -900,7 +900,7 @@ openstack user create --domain default --password 000000 nova
 openstack role add --project project --user nova admin
 ```
 
-### 4.4.6 创建服务端点
+#### 4.4.6 创建服务端点
 ```bash
 openstack service create --name nova compute
 
@@ -909,7 +909,7 @@ openstack endpoint create --region RegionOne nova internal http://controller:877
 openstack endpoint create --region RegionOne nova admin http://controller:8774/v2.1
 ```
 
-### 4.4.7 启动控制节点服务
+#### 4.4.7 启动控制节点服务
 ```bash
 systemctl enable openstack-nova-api openstack-nova-scheduler \
   openstack-nova-conductor openstack-nova-novncproxy
@@ -924,7 +924,7 @@ netstat -pulnt | grep 877
 openstack compute service list
 ```
 
-### 4.4.8 计算节点安装
+#### 4.4.8 计算节点安装
 
 在计算节点上安装Nova：
 ```bash
@@ -989,13 +989,13 @@ server_proxyclient_address = $my_ip
 novncproxy_base_url = http://192.168.10.100:6080/vnc_auto.html
 ```
 
-### 4.4.9 启动计算节点服务
+#### 4.4.9 启动计算节点服务
 ```bash
 systemctl enable libvirtd openstack-nova-compute
 systemctl start libvirtd openstack-nova-compute
 ```
 
-### 4.4.10 发现计算节点
+#### 4.4.10 发现计算节点
 
 在控制节点上执行：
 ```bash
@@ -1026,9 +1026,9 @@ openstack compute service list
 nova-manage cell_v2 list_hosts
 ```
 
-## 4.5 网络服务（Neutron）
+### 4.5 网络服务（Neutron）
 
-### 4.5.1 控制节点安装
+#### 4.5.1 控制节点安装
 
 安装Neutron软件包：
 ```bash
@@ -1036,7 +1036,7 @@ yum -y install openstack-neutron openstack-neutron-ml2 \
   openstack-neutron-linuxbridge ebtables
 ```
 
-### 4.5.2 创建数据库
+#### 4.5.2 创建数据库
 ```bash
 mysql -uroot -p000000
 ```
@@ -1048,7 +1048,7 @@ GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'localhost' IDENTIFIED BY '000000
 GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'%' IDENTIFIED BY '000000';
 ```
 
-### 4.5.3 配置Neutron
+#### 4.5.3 配置Neutron
 ```bash
 cp /etc/neutron/neutron.conf /etc/neutron/neutron.bak
 grep -Ev '^$|#' /etc/neutron/neutron.bak > /etc/neutron/neutron.conf
@@ -1092,7 +1092,7 @@ password = 000000
 lock_path = /var/lib/neutron/tmp
 ```
 
-### 4.5.4 配置ML2插件
+#### 4.5.4 配置ML2插件
 ```bash
 vi /etc/neutron/plugins/ml2/ml2_conf.ini
 ```
@@ -1112,7 +1112,7 @@ flat_networks = provider
 enable_ipset = true
 ```
 
-### 4.5.5 配置Linux Bridge代理
+#### 4.5.5 配置Linux Bridge代理
 ```bash
 vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
 ```
@@ -1130,7 +1130,7 @@ enable_security_group = true
 firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 ```
 
-### 4.5.6 配置DHCP代理
+#### 4.5.6 配置DHCP代理
 ```bash
 vi /etc/neutron/dhcp_agent.ini
 ```
@@ -1143,7 +1143,7 @@ dhcp_driver = neutron.agent.linux.dhcp.Dnsmasq
 enable_isolated_metadata = true
 ```
 
-### 4.5.7 配置元数据代理
+#### 4.5.7 配置元数据代理
 ```bash
 vi /etc/neutron/metadata_agent.ini
 ```
@@ -1155,7 +1155,7 @@ nova_metadata_host = controller
 metadata_proxy_shared_secret = 000000
 ```
 
-### 4.5.8 修改Nova配置
+#### 4.5.8 修改Nova配置
 ```bash
 vi /etc/nova/nova.conf
 ```
@@ -1175,7 +1175,7 @@ service_metadata_proxy = true
 metadata_proxy_shared_secret = 000000
 ```
 
-### 4.5.9 初始化数据库
+#### 4.5.9 初始化数据库
 ```bash
 ln -s /etc/neutron/plugins/ml2/ml2_conf.ini /etc/neutron/plugin.ini
 
@@ -1183,7 +1183,7 @@ su neutron -s /bin/sh -c "neutron-db-manage --config-file /etc/neutron/neutron.c
   --config-file /etc/neutron/plugins/ml2/ml2_conf.ini upgrade head"
 ```
 
-### 4.5.10 创建Neutron用户
+#### 4.5.10 创建Neutron用户
 ```bash
 source admin-login
 
@@ -1191,7 +1191,7 @@ openstack user create --domain default --password 000000 neutron
 openstack role add --project project --user neutron admin
 ```
 
-### 4.5.11 创建服务端点
+#### 4.5.11 创建服务端点
 ```bash
 openstack service create --name neutron network
 
@@ -1200,7 +1200,7 @@ openstack endpoint create --region RegionOne neutron internal http://controller:
 openstack endpoint create --region RegionOne neutron admin http://controller:9696
 ```
 
-### 4.5.12 启动控制节点服务
+#### 4.5.12 启动控制节点服务
 ```bash
 systemctl restart openstack-nova-api
 
@@ -1211,7 +1211,7 @@ systemctl start neutron-server neutron-linuxbridge-agent \
   neutron-dhcp-agent neutron-metadata-agent
 ```
 
-### 4.5.13 计算节点安装
+#### 4.5.13 计算节点安装
 
 在计算节点上安装Neutron：
 ```bash
@@ -1282,7 +1282,7 @@ username = neutron
 password = 000000
 ```
 
-### 4.5.14 启动计算节点服务
+#### 4.5.14 启动计算节点服务
 ```bash
 systemctl restart openstack-nova-compute
 
@@ -1295,16 +1295,16 @@ systemctl start neutron-linuxbridge-agent
 openstack network agent list
 ```
 
-## 4.6 仪表板服务（Dashboard）
+### 4.6 仪表板服务（Dashboard）
 
-### 4.6.1 安装Dashboard
+#### 4.6.1 安装Dashboard
 
 在控制节点上安装：
 ```bash
 yum -y install openstack-dashboard
 ```
 
-### 4.6.2 配置Dashboard
+#### 4.6.2 配置Dashboard
 ```bash
 vi /etc/openstack-dashboard/local_settings
 ```
@@ -1337,12 +1337,12 @@ OPENSTACK_KEYSTONE_DEFAULT_ROLE = "user"
 TIME_ZONE = "Asia/Shanghai"
 ```
 
-### 4.6.3 重启Web服务
+#### 4.6.3 重启Web服务
 ```bash
 systemctl restart httpd
 ```
 
-### 4.6.4 访问Dashboard
+#### 4.6.4 访问Dashboard
 
 打开浏览器，访问：`http://192.168.10.100/dashboard`
 
@@ -1351,16 +1351,16 @@ systemctl restart httpd
 - 用户名：admin
 - 密码：000000
 
-## 4.7 块存储服务（Cinder）
+### 4.7 块存储服务（Cinder）
 
-### 4.7.1 控制节点安装
+#### 4.7.1 控制节点安装
 
 安装Cinder软件包：
 ```bash
 yum -y install openstack-cinder
 ```
 
-### 4.7.2 创建数据库
+#### 4.7.2 创建数据库
 ```bash
 mysql -uroot -p000000
 ```
@@ -1372,7 +1372,7 @@ GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'localhost' IDENTIFIED BY '000000';
 GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'%' IDENTIFIED BY '000000';
 ```
 
-### 4.7.3 配置Cinder
+#### 4.7.3 配置Cinder
 ```bash
 cp /etc/cinder/cinder.conf /etc/cinder/cinder.bak
 grep -Ev '^$|#' /etc/cinder/cinder.bak > /etc/cinder/cinder.conf
@@ -1414,12 +1414,12 @@ vi /etc/nova/nova.conf
 os_region_name = RegionOne
 ```
 
-### 4.7.4 初始化数据库
+#### 4.7.4 初始化数据库
 ```bash
 su cinder -s /bin/sh -c "cinder-manage db sync"
 ```
 
-### 4.7.5 创建Cinder用户
+#### 4.7.5 创建Cinder用户
 ```bash
 source admin-login
 
@@ -1427,7 +1427,7 @@ openstack user create --domain default --password 000000 cinder
 openstack role add --project project --user cinder admin
 ```
 
-### 4.7.6 创建服务端点
+#### 4.7.6 创建服务端点
 ```bash
 openstack service create --name cinderv3 volumev3
 
@@ -1439,7 +1439,7 @@ openstack endpoint create --region RegionOne volumev3 admin \
   http://controller:8776/v3/%\(project_id\)s
 ```
 
-### 4.7.7 启动控制节点服务
+#### 4.7.7 启动控制节点服务
 ```bash
 systemctl restart openstack-nova-api
 
@@ -1453,7 +1453,7 @@ netstat -tulnp | grep 8776
 openstack volume service list
 ```
 
-### 4.7.8 存储节点配置
+#### 4.7.8 存储节点配置
 
 在计算节点上添加一块新硬盘（建议100GB）作为存储设备。
 
@@ -1477,7 +1477,7 @@ vi /etc/lvm/lvm.conf
 filter = ["a/sda/", "a/sdb/", "r/.*/"]
 ```
 
-### 4.7.9 计算节点安装Cinder
+#### 4.7.9 计算节点安装Cinder
 
 安装软件包：
 ```bash
@@ -1523,7 +1523,7 @@ target_protocol = iscsi
 target_helper = lioadm
 ```
 
-### 4.7.10 启动存储节点服务
+#### 4.7.10 启动存储节点服务
 ```bash
 systemctl enable openstack-cinder-volume target
 systemctl start openstack-cinder-volume target
@@ -1534,7 +1534,7 @@ systemctl start openstack-cinder-volume target
 openstack volume service list
 ```
 
-### 4.7.11 创建测试卷
+#### 4.7.11 创建测试卷
 ```bash
 source admin-login
 
@@ -1656,7 +1656,7 @@ openstack server delete myinstance
 openstack console url show myinstance
 ```
 
-### 故障排除与注意事项
+### 5.4 故障排除与注意事项
 
 #### 常见问题
 
@@ -1671,11 +1671,11 @@ openstack console url show myinstance
 - 生产环境应启用适当的安全配置
 - 定期检查服务状态和日志文件
 
-## 7. 备份与恢复策略
+## 6. 备份与恢复策略
 
-### 7.1 数据库备份
+### 6.1 数据库备份
 
-#### 7.1.1 定期备份
+#### 6.1.1 定期备份
 ```bash
 # 备份所有OpenStack数据库
 mysqldump -uroot -p000000 --all-databases > openstack_backup_$(date +%Y%m%d).sql
@@ -1689,7 +1689,7 @@ mysqldump -uroot -p000000 cinder > cinder_backup_$(date +%Y%m%d).sql
 mysqldump -uroot -p000000 placement > placement_backup_$(date +%Y%m%d).sql
 ```
 
-#### 7.1.2 数据库恢复
+#### 6.1.2 数据库恢复
 ```bash
 # 恢复所有数据库
 mysql -uroot -p000000 < openstack_backup_20251121.sql
@@ -1698,9 +1698,9 @@ mysql -uroot -p000000 < openstack_backup_20251121.sql
 mysql -uroot -p000000 keystone < keystone_backup_20251121.sql
 ```
 
-### 7.2 配置文件备份
+### 6.2 配置文件备份
 
-#### 7.2.1 定期备份配置文件
+#### 6.2.1 定期备份配置文件
 ```bash
 # 备份OpenStack配置文件
 tar -czvf openstack_configs_$(date +%Y%m%d).tar.gz /etc/{keystone,glance,nova,neutron,cinder,placement,openstack-dashboard}
@@ -1709,15 +1709,15 @@ tar -czvf openstack_configs_$(date +%Y%m%d).tar.gz /etc/{keystone,glance,nova,ne
 tar -czvf system_configs_$(date +%Y%m%d).tar.gz /etc/{sysconfig,network-scripts,yum.repos.d}
 ```
 
-#### 7.2.2 配置文件恢复
+#### 6.2.2 配置文件恢复
 ```bash
 # 恢复配置文件
 tar -xzvf openstack_configs_20251121.tar.gz -C /
 ```
 
-### 7.3 镜像和卷备份
+### 6.3 镜像和卷备份
 
-#### 7.3.1 镜像备份
+#### 6.3.1 镜像备份
 ```bash
 # 导出镜像
 glance image-download --file cirros_backup.qcow2 cirros
@@ -1726,7 +1726,7 @@ glance image-download --file cirros_backup.qcow2 cirros
 glance image-create --file cirros_backup.qcow2 --disk-format qcow2 --container-format bare --name cirros_restored
 ```
 
-#### 7.3.2 卷备份
+#### 6.3.2 卷备份
 ```bash
 # 创建卷备份
 openstack volume backup create --name volume1_backup volume1
@@ -1735,11 +1735,11 @@ openstack volume backup create --name volume1_backup volume1
 openstack volume backup restore volume1_backup volume1
 ```
 
-## 8. 安全加固措施
+## 7. 安全加固措施
 
-### 8.1 网络安全
+### 7.1 网络安全
 
-#### 8.1.1 防火墙配置
+#### 7.1.1 防火墙配置
 ```bash
 # 启用防火墙
 systemctl start firewalld
@@ -1762,14 +1762,14 @@ firewall-cmd --permanent --add-port=2380/tcp  # etcd peer
 firewall-cmd --reload
 ```
 
-#### 8.1.2 网络隔离
+#### 7.1.2 网络隔离
 - 管理网络（192.168.10.0/24）：仅用于OpenStack组件间通信
 - 外部网络（192.168.20.0/24）：用于云主机访问外部网络
 - 租户网络：用于云主机间通信
 
-### 8.2 认证安全
+### 7.2 认证安全
 
-#### 8.2.1 密码策略
+#### 7.2.1 密码策略
 ```bash
 # 修改密码策略
 vi /etc/security/pwquality.conf
@@ -1783,7 +1783,7 @@ lcredit = -1
 ocredit = -1
 ```
 
-#### 8.2.2 令牌安全
+#### 7.2.2 令牌安全
 ```bash
 # 配置令牌过期时间
 vi /etc/keystone/keystone.conf
@@ -1792,14 +1792,14 @@ vi /etc/keystone/keystone.conf
 expiration = 3600  # 1小时
 ```
 
-#### 8.2.3 访问控制
+#### 7.2.3 访问控制
 - 最小权限原则：只为用户分配必要的角色
 - 定期审查用户权限
 - 启用多因素认证（如可能）
 
-### 8.3 TLS/SSL配置
+### 7.3 TLS/SSL配置
 
-#### 8.3.1 配置HTTPS
+#### 7.3.1 配置HTTPS
 ```bash
 # 生成自签名证书
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
@@ -1810,7 +1810,7 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 vi /etc/httpd/conf.d/ssl.conf
 ```
 
-#### 8.3.2 配置服务使用HTTPS
+#### 7.3.2 配置服务使用HTTPS
 ```bash
 # 配置Keystone使用HTTPS
 vi /etc/keystone/keystone.conf
@@ -1820,11 +1820,11 @@ certfile = /etc/pki/tls/certs/httpd.crt
 keyfile = /etc/pki/tls/private/httpd.key
 ```
 
-## 9. 监控与告警方案
+## 8. 监控与告警方案
 
-### 9.1 监控工具
+### 8.1 监控工具
 
-#### 9.1.1 安装Prometheus和Grafana
+#### 8.1.1 安装Prometheus和Grafana
 ```bash
 # 安装Prometheus
 yum -y install prometheus
@@ -1837,7 +1837,7 @@ systemctl enable prometheus grafana-server
 systemctl start prometheus grafana-server
 ```
 
-#### 9.1.2 配置Prometheus
+#### 8.1.2 配置Prometheus
 ```yaml
 # /etc/prometheus/prometheus.yml
 scrape_configs:
@@ -1852,28 +1852,28 @@ scrape_configs:
       - targets: ['controller:9419']
 ```
 
-### 9.2 关键监控指标
+### 8.2 关键监控指标
 
-#### 9.2.1 系统指标
+#### 8.2.1 系统指标
 - CPU使用率
 - 内存使用率
 - 磁盘空间
 - 网络流量
 
-#### 9.2.2 OpenStack服务指标
+#### 8.2.2 OpenStack服务指标
 - 服务状态
 - API响应时间
 - 队列长度
 - 错误率
 
-#### 9.2.3 云主机指标
+#### 8.2.3 云主机指标
 - 云主机数量
 - 资源使用率
 - 启动/关闭时间
 
-### 9.3 告警配置
+### 8.3 告警配置
 
-#### 9.3.1 Prometheus告警规则
+#### 8.3.1 Prometheus告警规则
 ```yaml
 # /etc/prometheus/rules/openstack.rules
 groups:
@@ -1898,7 +1898,7 @@ groups:
       description: "CPU usage is above 80% for 5 minutes"
 ```
 
-#### 9.3.2 告警通知
+#### 8.3.2 告警通知
 ```yaml
 # /etc/prometheus/alertmanager.yml
 global:
@@ -1921,11 +1921,11 @@ receivers:
     send_resolved: true
 ```
 
-## 10. 性能调优建议
+## 9. 性能调优建议
 
-### 10.1 系统调优
+### 9.1 系统调优
 
-#### 10.1.1 内核参数调优
+#### 9.1.1 内核参数调优
 ```bash
 # 编辑sysctl配置
 vi /etc/sysctl.conf
@@ -1942,7 +1942,7 @@ net.ipv4.tcp_keepalive_intvl = 15
 sysctl -p
 ```
 
-#### 10.1.2 内存管理调优
+#### 9.1.2 内存管理调优
 ```bash
 # 编辑内存配置
 vi /etc/sysctl.conf
@@ -1955,9 +1955,9 @@ vm.overcommit_memory = 1
 sysctl -p
 ```
 
-### 10.2 OpenStack服务调优
+### 9.2 OpenStack服务调优
 
-#### 10.2.1 Nova调优
+#### 9.2.1 Nova调优
 ```bash
 # 编辑Nova配置
 vi /etc/nova/nova.conf
@@ -1979,7 +1979,7 @@ workers = 4
 workers = 4
 ```
 
-#### 10.2.2 Neutron调优
+#### 9.2.2 Neutron调优
 ```bash
 # 编辑Neutron配置
 vi /etc/neutron/neutron.conf
@@ -1995,7 +1995,7 @@ api_timeout = 60
 num_agents = 4
 ```
 
-#### 10.2.3 Cinder调优
+#### 9.2.3 Cinder调优
 ```bash
 # 编辑Cinder配置
 vi /etc/cinder/cinder.conf
@@ -2011,9 +2011,9 @@ api_timeout = 60
 workers = 4
 ```
 
-### 10.3 数据库调优
+### 9.3 数据库调优
 
-#### 10.3.1 MariaDB调优
+#### 9.3.1 MariaDB调优
 ```bash
 # 编辑MySQL配置
 vi /etc/my.cnf.d/openstack.cnf
@@ -2030,37 +2030,37 @@ query_cache_size = 64M
 query_cache_type = 1
 ```
 
-## 11. 高可用部署方案
+## 10. 高可用部署方案
 
-### 11.1 架构设计
+### 10.1 架构设计
 
-#### 11.1.1 多控制节点架构
+#### 10.1.1 多控制节点架构
 - 2-3个控制节点
 - 负载均衡器（如HAProxy）
 - 共享存储（如NFS或Ceph）
 - 数据库集群（如MariaDB Galera）
 - 消息队列集群（如RabbitMQ集群）
 
-#### 11.1.2 网络设计
+#### 10.1.2 网络设计
 - 管理网络：用于控制节点间通信
 - 外部网络：用于云主机访问外部
 - 内部网络：用于计算节点间通信
 - 存储网络：用于存储设备通信
 
-### 11.2 部署步骤
+### 10.2 部署步骤
 
-#### 11.2.1 准备工作
+#### 10.2.1 准备工作
 - 配置负载均衡器
 - 配置共享存储
 - 配置数据库集群
 - 配置消息队列集群
 
-#### 11.2.2 控制节点部署
+#### 10.2.2 控制节点部署
 - 在每个控制节点上安装相同的OpenStack服务
 - 配置服务使用共享数据库和消息队列
 - 配置负载均衡器指向所有控制节点
 
-#### 11.2.3 服务配置
+#### 10.2.3 服务配置
 ```bash
 # 配置Keystone使用数据库集群
 vi /etc/keystone/keystone.conf
@@ -2075,35 +2075,35 @@ vi /etc/nova/nova.conf
 transport_url = rabbit://rabbitmq:000000@controller1:5672,controller2:5672,controller3:5672
 ```
 
-## 12. 升级与维护指南
+## 11. 升级与维护指南
 
-### 12.1 升级步骤
+### 11.1 升级步骤
 
-#### 12.1.1 准备工作
+#### 11.1.1 准备工作
 - 备份所有数据和配置
 - 停止所有OpenStack服务
 - 更新系统包
 
-#### 12.1.2 服务升级
+#### 11.1.2 服务升级
 - 升级数据库模式
 - 升级服务软件包
 - 启动服务
 - 验证服务状态
 
-#### 12.1.3 验证升级
+#### 11.1.3 验证升级
 - 检查服务状态
 - 测试API功能
 - 验证云主机操作
 
-### 12.2 日常维护
+### 11.2 日常维护
 
-#### 12.2.1 定期维护
+#### 11.2.1 定期维护
 - 备份数据和配置
 - 更新系统和服务包
 - 清理日志文件
 - 检查磁盘空间
 
-#### 12.2.2 故障处理
+#### 11.2.2 故障处理
 - 查看服务日志
 - 检查服务状态
 - 验证网络连接

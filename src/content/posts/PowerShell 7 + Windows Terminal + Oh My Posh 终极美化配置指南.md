@@ -1,13 +1,13 @@
 ---
 title: PowerShell 7 + Windows Terminal + Oh My Posh 终极美化配置指南
-description: "PowerShell 7 + Windows Terminal + Oh My Posh 的终端美化方案，含高性能 profile 模板、异步加载、随机主题与图标乱码解决。"
+description: "PowerShell 7 + Windows Terminal + Oh My Posh 的终端美化方案，含高性能 profile 模板、超时兜底、随机主题与图标乱码解决。"
 published: 2026-07-19 22:00:00+08:00
 category: Windows
 tags: [系统, Windows]
 ---
 
 
-这份配置方案专为最新环境打造，不仅解决了传统教程中常见的启动卡顿、图标乱码和配置失效问题，还引入了异步加载、随机主题切换和智能补全等进阶特性。它适用于 Windows Terminal、VS Code 及纯命令行环境，是一套兼顾美观、性能与稳定性的生产力级终端方案。
+这份配置方案专为最新环境打造，不仅解决了传统教程中常见的启动卡顿、图标乱码和配置失效问题，还引入了超时兜底、随机主题切换和智能补全等进阶特性。它适用于 Windows Terminal、VS Code 及纯命令行环境，是一套兼顾美观、性能与稳定性的生产力级终端方案。
 
 ## 环境准备与核心依赖
 
@@ -39,12 +39,12 @@ Install-Module Terminal-Icons -Scope CurrentUser -Force
 
 这是整个美化方案的核心，直接决定了终端的启动速度与交互体验。请将以下内容完整复制到你的 `$PROFILE` 文件中（路径通常为 `C:\Users\你的用户名\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`，若不存在可运行 `New-Item -Path $PROFILE -Type File -Force` 创建）。
 
-该配置采用了异步加载机制，将 Oh My Posh 的初始化放入后台 Job 中执行，避免阻塞终端启动，实测启动时间可控制在 150ms 以内。同时，它内置了随机主题切换功能，每次打开终端都会自动选择一个主题并显示名称，保持新鲜感。PSReadLine 模块被配置为启用历史与插件双重预测、ListView 补全样式，并自定义了语法高亮配色，彻底告别默认补全的单调感。此外，配置中加入了 Job 清理逻辑，杜绝残留 Job 导致的黄色警告与报错，确保终端环境始终干净。
+该配置将 Oh My Posh 的初始化放入后台 Job 中执行，并设置 2 秒超时兜底：正常情况下几乎立即返回，超时则回退到直接初始化，不会卡住终端。同时，它内置了随机主题切换功能，每次打开终端都会自动选择一个主题并显示名称，保持新鲜感。PSReadLine 模块被配置为启用历史与插件双重预测、ListView 补全样式，并自定义了语法高亮配色，彻底告别默认补全的单调感。此外，配置中加入了 Job 清理逻辑，杜绝残留 Job 导致的黄色警告与报错，确保终端环境始终干净。
 
 ```powershell
 # ██████████████████████████████████████████████████████████████
 #   PowerShell 7 终极美化配置 (2026 稳定版)
-#   特性：异步加载 + 随机主题 + 智能补全 + 零报错
+#   特性：超时兜底 + 随机主题 + 智能补全 + 零报错
 # ██████████████████████████████████████████████████████████████
 
 # --- 0. 确保 POSH_THEMES_PATH 存在 ---
@@ -52,7 +52,7 @@ if (-not $env:POSH_THEMES_PATH -and (Get-Command oh-my-posh -ErrorAction Silentl
     $env:POSH_THEMES_PATH = Join-Path (Get-Item (Get-Command oh-my-posh).Source).Directory.Parent.FullName "themes"
 }
 
-# ------------------- 1. Oh My Posh 异步 + 随机主题 -------------------
+# ------------------- 1. Oh My Posh 初始化（后台 Job + 超时兜底） + 随机主题 -------------------
 if ($omp = Get-Command oh-my-posh.exe -ErrorAction SilentlyContinue) {
     $themes = Get-ChildItem "$env:POSH_THEMES_PATH\*.omp.*" -File -ErrorAction SilentlyContinue
     if ($themes) {
