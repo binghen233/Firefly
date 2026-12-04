@@ -45,10 +45,10 @@ export type {
 	SponsorConfig,
 	SponsorItem,
 	SponsorMethod,
+	VisitorConfig,
 	WidgetComponentConfig,
 	WidgetComponentType,
 	WidgetSpecificConfig,
-	VisitorConfig,
 } from "../types/config";
 export type {
 	BuiltinFontProvider,
