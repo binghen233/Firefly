@@ -50,3 +50,7 @@ package/
 .claude
 .mimocode
 .workbuddy
+
+# 本地预览缩略图（AI 排查用，勿提交）
+.preview/
+.preview2/

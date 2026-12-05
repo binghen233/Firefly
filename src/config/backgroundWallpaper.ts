@@ -49,6 +49,8 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			"assets/images/DesktopWallpaper/wallpaper-station.avif",
 			"assets/images/DesktopWallpaper/wallpaper-rainfall.avif",
 			"assets/images/DesktopWallpaper/wallpaper-garden-cats.avif",
+			"assets/images/DesktopWallpaper/wallpaper-firefly-duo.avif",
+			"assets/images/DesktopWallpaper/wallpaper-radiant-wing.avif",
 		],
 		// 移动背景图片（支持单张或多张随机）
 		// mobile: "assets/images/MobileWallpaper/m1.avif",
@@ -59,6 +61,10 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			"assets/images/MobileWallpaper/m4.avif",
 			"assets/images/MobileWallpaper/m5.avif",
 			"assets/images/MobileWallpaper/m6.avif",
+			"assets/images/MobileWallpaper/wallpaper-rainwalker.avif",
+			"assets/images/MobileWallpaper/wallpaper-timeless-rain.avif",
+			"assets/images/MobileWallpaper/wallpaper-mahjong-peace.avif",
+			"assets/images/MobileWallpaper/wallpaper-neon-welcome.avif",
 		],
 		// 背景视频播放地址
 		// 支持单个视频路径（字符串）或多个视频循环（数组，参考上面壁纸配置）
