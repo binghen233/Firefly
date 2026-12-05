@@ -39,12 +39,16 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		// 桌面背景图片（支持单张或多张随机）
 		// desktop: "assets/images/DesktopWallpaper/d1.avif",
 		desktop: [
-			"assets/images/DesktopWallpaper/d1.avif",
-			"assets/images/DesktopWallpaper/d2.avif",
-			"assets/images/DesktopWallpaper/d3.avif",
-			"assets/images/DesktopWallpaper/d4.avif",
-			"assets/images/DesktopWallpaper/d5.avif",
-			"assets/images/DesktopWallpaper/d6.avif",
+			"assets/images/DesktopWallpaper/wallpaper-ember-rift.avif",
+			"assets/images/DesktopWallpaper/wallpaper-city-reflection.avif",
+			"assets/images/DesktopWallpaper/wallpaper-astral-express.avif",
+			"assets/images/DesktopWallpaper/wallpaper-neon-battle.avif",
+			"assets/images/DesktopWallpaper/wallpaper-sky-party.avif",
+			"assets/images/DesktopWallpaper/wallpaper-night-rooftop.avif",
+			"assets/images/DesktopWallpaper/wallpaper-lakeside.avif",
+			"assets/images/DesktopWallpaper/wallpaper-station.avif",
+			"assets/images/DesktopWallpaper/wallpaper-rainfall.avif",
+			"assets/images/DesktopWallpaper/wallpaper-garden-cats.avif",
 		],
 		// 移动背景图片（支持单张或多张随机）
 		// mobile: "assets/images/MobileWallpaper/m1.avif",
