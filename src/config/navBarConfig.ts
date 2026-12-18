@@ -57,21 +57,19 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:person",
 		children: [
 			// 动态
-			LinkPresets.Dynamic,
+			//LinkPresets.Dynamic,
 
 			// 项目
-			LinkPresets.Projects,
+			//LinkPresets.Projects,
 
 			// 相册
-			LinkPresets.Gallery,
+			//LinkPresets.Gallery,
 
-			// 追番（上游已移除该页面，改由 Bilibili / MAL 承载）
+			// 追番（哔哩哔哩 + 番组计划 合并页）
+			LinkPresets.Bangumi,
 
-			// VNDB
-			//LinkPresets.VNDB,
-
-			// 番组计划
-			//LinkPresets.Bangumi,
+			// MyAnimeList
+			//LinkPresets.MAL,
 		],
 	});
 
@@ -174,23 +172,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:bookmarks",
 		pageKey: "booknav",
 	},
-	Bilibili: {
-		name: "哔哩哔哩",
-		url: "/bilibili/",
-		icon: "fa7-brands:bilibili",
-		pageKey: "bilibili",
-	},
 	Bangumi: {
-		name: "番组计划",
+		name: "追番",
 		url: "/bangumi/",
 		icon: "material-symbols:movie",
 		pageKey: "bangumi",
-	},
-	VNDB: {
-		name: "VNDB",
-		url: "/vndb/",
-		icon: "material-symbols:chrome-reader-mode-rounded",
-		pageKey: "vndb",
 	},
 	MAL: {
 		name: "AnimeList",

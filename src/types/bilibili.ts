@@ -13,4 +13,5 @@ export interface StandardizedAnime {
 	overview: string; // 剧情简介
 	link: string; // 播放链接
 	epStatus: string | undefined; // 集数状态
+	sourceLabel?: string; // 来源角标文字（不填默认显示 Bilibili）
 }

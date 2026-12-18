@@ -5,10 +5,11 @@ import type { StandardizedAnime } from "@/types/bilibili";
 
 interface Props {
 	anime: StandardizedAnime;
+	sourceLabel?: string;
 	onclick?: (anime: StandardizedAnime) => void;
 }
 
-let { anime, onclick }: Props = $props();
+let { anime, sourceLabel = "Bilibili", onclick }: Props = $props();
 
 function handleLoad(e: Event) {
 	const img = e.currentTarget as HTMLImageElement;
@@ -66,7 +67,6 @@ function getTypeColor(seasonType: number): string {
 				loading="eager"
 				decoding="async"
 				referrerpolicy="no-referrer"
-				crossorigin="anonymous"
 				onload={handleLoad}
 			/>
 		{:else}
@@ -93,8 +93,8 @@ function getTypeColor(seasonType: number): string {
 		</div>
 
 		<!-- 来源标签 -->
-		<div class="absolute bottom-2 left-2 rounded-md bg-pink-500/80 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
-			Bilibili
+		<div class="absolute bottom-2 left-1.5 rounded-md bg-pink-500/80 px-1.5 py-0.5 text-[9px] font-medium text-white backdrop-blur-sm">
+			{anime.sourceLabel || sourceLabel}
 		</div>
 
 		<!-- 悬停遮罩 -->
@@ -109,19 +109,19 @@ function getTypeColor(seasonType: number): string {
 	</div>
 
 	<!-- 底部信息 -->
-	<div class="p-3">
+	<div class="p-2.5">
 		<!-- 标题 -->
-		<h3 class="mb-1 line-clamp-1 text-sm font-semibold text-neutral-900 dark:text-neutral-100" title={anime.title}>
+		<h3 class="mb-1 line-clamp-1 text-[13px] font-semibold text-neutral-900 dark:text-neutral-100" title={anime.title}>
 			{anime.title}
 		</h3>
 		<!-- 原文标题 -->
 		{#if anime.originalTitle && anime.originalTitle !== anime.title}
-			<p class="mb-2 line-clamp-1 text-xs text-neutral-500 dark:text-neutral-400" title={anime.originalTitle}>
+			<p class="mb-2 line-clamp-1 text-[11px] text-neutral-500 dark:text-neutral-400" title={anime.originalTitle}>
 				{anime.originalTitle}
 			</p>
 		{/if}
 		<!-- 底部信息行 -->
-		<div class="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+		<div class="flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
 			<span>{anime.epStatus || anime.date?.slice(0, 4) || ""}</span>
 		</div>
 	</div>

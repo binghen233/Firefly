@@ -199,38 +199,6 @@ export const es: Translation = {
 	[Key.bangumiUpdatedAt]: "Fecha de compilación",
 	[Key.bangumiDataStatic]: "Datos estáticos",
 
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "Mi lista de novelas visuales en VNDB",
-	[Key.vndbFilterAll]: "Todo",
-	[Key.vndbFilterVoted]: "Con voto",
-	[Key.vndbFilterUnvoted]: "Sin voto",
-	[Key.vndbFilterNotes]: "Con notas",
-	[Key.vndbStatusWishlist]: "Lista de deseos",
-	[Key.vndbStatusPlaying]: "Jugando",
-	[Key.vndbStatusFinished]: "Terminado",
-	[Key.vndbStatusStalled]: "Estancado",
-	[Key.vndbStatusDropped]: "Abandonado",
-	[Key.vndbStatusUnknown]: "Desconocido",
-	[Key.vndbNoData]: "Sin datos",
-	[Key.vndbNoDataDescription]: "No hay elementos en esta categoría",
-	[Key.vndbEmpty]: "Sin datos",
-	[Key.vndbEmptyReason]:
-		"Posibles causas: el ID de usuario no existe, la lista es privada, hay un problema de red o se ha alcanzado el límite de la API",
-	[Key.vndbFetchError]: "Error al obtener los datos de VNDB",
-	[Key.vndbFetchErrorDesc]:
-		"No se han podido obtener los datos de la API de VNDB durante la compilación. Esta página no está disponible temporalmente.",
-	[Key.vndbNotConfigured]: "ID de usuario de VNDB no configurado",
-	[Key.vndbNotConfiguredDesc]:
-		"Configura tu ID de usuario de VNDB en src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Datos actualizados el",
-	[Key.vndbVotes]: "votos",
-	[Key.vndbLengthVeryShort]: "Muy corta",
-	[Key.vndbLengthShort]: "Corta",
-	[Key.vndbLengthMedium]: "Media",
-	[Key.vndbLengthLong]: "Larga",
-	[Key.vndbLengthVeryLong]: "Muy larga",
-
 	// Anime Tracking - Bilibili
 	[Key.bilibili]: "Bilibili",
 	[Key.bilibiliSubtitle]: "Lo que sigo en Bilibili (anime y series)",

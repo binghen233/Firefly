@@ -1,310 +1,201 @@
 ---
 import { Icon } from "astro-icon/components";
-import BangumiGrid from "@/components/pages/bangumi/BangumiGrid.svelte";
+import BilibiliGrid from "@/components/pages/bilibili/BilibiliGrid.svelte";
 import { siteConfig } from "@/config";
+import manualAnimeRaw from "@/data/anime-list.json";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/common.css";
 import "@/styles/pages/media-grid.css";
-import type {
-	UserSubjectCollection,
-	UserSubjectCollectionResponse,
-} from "@/types/bangumi";
+import type { StandardizedAnime } from "@/types/bilibili";
+import { fetchBilibiliList } from "@/utils/bilibili-utils";
 import { formatDateI18n } from "@/utils/date-utils";
-import { filterNsfw, isBangumiNsfw } from "@/utils/nsfw-utils";
-
-//参考：霞葉 https://kasuha.com/posts/fuwari-enhance-ep2/
-
-// 检查页面是否启用
-if (!siteConfig.pages.bangumi) {
-	return Astro.redirect("/404/");
-}
 
 // 获取构建时间
 const buildTime = formatDateI18n(new Date());
 
-////////////// Bangumi 配置 ////////////////////////
-const bangumiConfig = {
-	username: siteConfig.bangumi?.userId, // 在这里配置你的Bangumi用户名
-	mode: (siteConfig.bangumi?.mode || "static") as "static" | "dynamic",
-	apiUrl: siteConfig.bangumi?.apiUrl || "https://api.bangumi.one",
-	subjectBaseUrl:
-		siteConfig.bangumi?.subjectBaseUrl || "https://bangumi.one/subject/",
-	// 从配置文件中读取各分类是否启用，若未配置则使用默认值
-	categories: {
-		book: siteConfig.bangumi?.categories?.book ?? true,
-		anime: siteConfig.bangumi?.categories?.anime ?? true,
-		music: siteConfig.bangumi?.categories?.music ?? true,
-		game: siteConfig.bangumi?.categories?.game ?? true,
-		real: siteConfig.bangumi?.categories?.real ?? false,
-	},
-	// 数据获取设置
-	pagination: {
-		limit: 50, // 每页获取数量
-		delay: 50, // 请求间隔毫秒数，避免频率限制
-		maxTotal: 1000, // 最大获取总数，防止无限循环（0=无限制）
-	},
-	// NSFW 处理："off" | "blur" | "hide"
-	nsfw: siteConfig.bangumi?.nsfw ?? "off",
-};
-//////////////////////////////////////////////////
+// ── 哔哩哔哩追番数据 ──────────────────
+const showBilibili = siteConfig.pages.bilibili === true;
+const BILIBILI_UID = siteConfig.bilibili?.uid;
+const isBilibiliConfigured = !!BILIBILI_UID && BILIBILI_UID.trim() !== "";
 
-const isDynamic = bangumiConfig.mode === "dynamic";
-
-// 分类映射
-const categoryMap = {
-	book: { id: "book", name: i18n(I18nKey.bangumiCategoryBook), subjectType: 1 },
-	anime: {
-		id: "anime",
-		name: i18n(I18nKey.bangumiCategoryAnime),
-		subjectType: 2,
-	},
-	music: {
-		id: "music",
-		name: i18n(I18nKey.bangumiCategoryMusic),
-		subjectType: 3,
-	},
-	game: { id: "game", name: i18n(I18nKey.bangumiCategoryGame), subjectType: 4 },
-	real: { id: "real", name: i18n(I18nKey.bangumiCategoryReal), subjectType: 6 },
-};
-
-// 获取Bangumi数据的函数 - 支持分页获取所有数据
-async function fetchBangumiData(username: string, subjectType: number) {
-	const { limit, delay, maxTotal } = bangumiConfig.pagination;
-	let offset = 0;
-	let allData: UserSubjectCollection[] = [];
-	let hasMore = true;
-
-	// 开发模式下只获取一页数据，加快调试速度
-	const isDev = import.meta.env.DEV;
-	const maxPages = isDev ? 1 : 0; // 0 表示不限制
-
-	console.log(
-		`[Bangumi] ${isDev ? "🔧 Dev mode" : "🌐 Prod mode"} - fetching subjectType ${subjectType} data for user ${username}...`,
-	);
-
-	while (hasMore) {
-		// 开发模式限制：只获取一页
-		if (isDev && maxPages > 0 && allData.length >= limit * maxPages) {
-			console.log(`[Bangumi] Dev mode: fetched ${maxPages} page(s), stopping`);
-			break;
-		}
-
-		// 检查是否超过最大获取限制
-		if (maxTotal > 0 && allData.length >= maxTotal) {
-			console.log(`[Bangumi] Reached max fetch limit ${maxTotal}, stopping`);
-			break;
-		}
-
-		const url = `${bangumiConfig.apiUrl}/v0/users/${username}/collections?subject_type=${subjectType}&limit=${limit}&offset=${offset}`;
-
-		console.log(`[Bangumi] Fetching data: ${url} (fetched: ${allData.length})`);
-
-		const response = await fetch(url, {
-			headers: {
-				"User-Agent": "YuuOuRou Blog",
-				Accept: "application/json",
-			},
-		});
-
-		if (!response.ok) {
-			throw new Error(
-				`[Bangumi] Failed to fetch data (status: ${response.status}): ${url}`,
-			);
-		}
-
-		const data = (await response.json()) as UserSubjectCollectionResponse;
-		const currentBatch = data.data || [];
-
-		if (currentBatch.length > 0) {
-			allData = allData.concat(currentBatch);
-			offset += limit;
-
-			// 如果本次获取的数据少于limit，说明已经是最后一页
-			if (currentBatch.length < limit) {
-				hasMore = false;
-			}
-		} else {
-			hasMore = false;
-		}
-
-		// 添加延迟避免请求过于频繁
-		if (hasMore) {
-			await new Promise((resolve) => setTimeout(resolve, delay));
-		}
+let animeList: StandardizedAnime[] = [];
+if (showBilibili && BILIBILI_UID) {
+	try {
+		animeList = await fetchBilibiliList(BILIBILI_UID);
+		console.log(`[Bilibili] Page data: ${animeList.length} items`);
+	} catch (error) {
+		console.error("[Bilibili] Failed to fetch data:", error);
 	}
-
-	console.log(`[Bangumi] Fetched ${allData.length} items in total`);
-	return allData;
 }
 
-// 获取所有启用分类的数据
-const bangumiData: Record<string, UserSubjectCollection[]> = {};
-const tabs: Array<{ id: string; name: string; count: number }> = [];
-let fetchFailed = false;
-
-// 检查是否已配置 Bangumi 用户ID
-const isUserIdConfigured =
-	bangumiConfig.username &&
-	bangumiConfig.username !== "you-user-id" &&
-	bangumiConfig.username.trim() !== "";
-
-if (!isUserIdConfigured) {
-	console.log("[Bangumi] ⚠️ Bangumi user ID not configured, skipping fetch");
-} else if (!isDynamic) {
-	console.log("[Bangumi] 🌐 Fetching data from API (static mode)");
+// ── 手动追番列表（数据来自 src/data/anime-list.json） ──────────────────
+interface ManualAnimeEntry {
+	title: string;
+	originalTitle?: string;
+	category?: string;
+	poster?: string;
+	rating?: number;
+	date?: string;
+	status?: string;
+	overview?: string;
+	link?: string;
 }
 
-if (!isDynamic) {
-	for (const [categoryKey, enabled] of Object.entries(
-		bangumiConfig.categories,
-	)) {
-		// 如果未配置用户ID，跳过数据获取
-		if (!isUserIdConfigured) {
-			break;
-		}
-		if (enabled && categoryMap[categoryKey as keyof typeof categoryMap]) {
-			const categoryInfo = categoryMap[categoryKey as keyof typeof categoryMap];
-			try {
-				const data = await fetchBangumiData(
-					// biome-ignore lint/style/noNonNullAssertion: Checked by isUserIdConfigured
-					bangumiConfig.username!,
-					categoryInfo.subjectType,
-				);
-				// NSFW 拦截：hide 模式下过滤掉 NSFW 条目，保持标签页计数一致
-				const filteredData = filterNsfw(
-					data,
-					bangumiConfig.nsfw,
-					isBangumiNsfw,
-				);
-				bangumiData[categoryKey] = filteredData;
-				tabs.push({
-					id: categoryKey,
-					name: categoryInfo.name,
-					count: filteredData.length,
-				});
-			} catch (error) {
-				console.error(
-					`[Bangumi] Failed to fetch ${categoryInfo.name} data:`,
-					error,
-				);
-				fetchFailed = true;
-				break;
-			}
-		}
-	}
+const CATEGORY_TO_SEASON_TYPE: Record<string, number> = {
+	anime: 1, // 番剧
+	movie: 2, // 电影
+	documentary: 3, // 纪录片
+	chinese: 4, // 国创
+	drama: 5, // 电视剧
+	concert: 7, // 演唱会
+};
 
-	// 根据 categoryOrder 配置对 tabs 进行排序
-	const categoryOrder = siteConfig.bangumi?.categoryOrder || [];
-	if (categoryOrder.length > 0) {
-		tabs.sort((a, b) => {
-			const aIndex = categoryOrder.indexOf(
-				a.id as (typeof categoryOrder)[number],
-			);
-			const bIndex = categoryOrder.indexOf(
-				b.id as (typeof categoryOrder)[number],
-			);
-			// 如果类型在配置中，按配置顺序排序；否则排在后面
-			if (aIndex === -1 && bIndex === -1) return 0;
-			if (aIndex === -1) return 1;
-			if (bIndex === -1) return -1;
-			return aIndex - bIndex;
-		});
-	}
-} // end if (!isDynamic)
+const manualEntries = (Array.isArray(manualAnimeRaw)
+	? manualAnimeRaw
+	: []) as unknown as ManualAnimeEntry[];
 
-const activeTab = tabs[0]?.id || "anime";
+const normalizeTitle = (s: string) =>
+	s
+		.toLowerCase()
+		.replace(/[\s（）()!！?？·・:：]/g, "");
+
+// 本地封面（以 / 开头）按站点 base 路径拼接
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const normalizePoster = (poster?: string) => {
+	if (!poster) return null;
+	if (poster.startsWith("/") && !poster.startsWith("//")) {
+		return `${baseUrl}${poster}`;
+	}
+	return poster;
+};
+
+// 手动列表优先：手动条目和 B 站追番同名时，保留手动条目、暂藏 B 站那条
+const manualTitles = new Set(
+	manualEntries
+		.filter((item) => item && typeof item.title === "string")
+		.map((item) => normalizeTitle(item.title)),
+);
+const bilibiliItems = animeList.filter(
+	(item) => !manualTitles.has(normalizeTitle(item.title)),
+);
+
+const manualAnimeList: StandardizedAnime[] = manualEntries
+	.filter((item) => item && typeof item.title === "string" && item.title.trim() !== "")
+	.map((item, index) => {
+		const seasonType =
+			CATEGORY_TO_SEASON_TYPE[String(item.category ?? "anime").toLowerCase()] ?? 1;
+		return {
+			id: 1_000_000 + index,
+			title: item.title,
+			originalTitle: item.originalTitle ?? "",
+			poster: normalizePoster(item.poster),
+			type: seasonType === 2 ? "movie" : "tv",
+			season_type: seasonType,
+			rating: Number(item.rating) || 0,
+			date: item.date ?? "",
+			overview: item.overview ?? "",
+			link: item.link ?? "",
+			epStatus: item.status || undefined,
+			sourceLabel: "手动添加",
+		};
+	});
+
+// ── 合并为一个列表 ──────────────────
+const mergedAnimeList: StandardizedAnime[] = [
+	...manualAnimeList,
+	...bilibiliItems,
+];
+
+const totalCount = mergedAnimeList.length;
+const ratedItems = mergedAnimeList.filter((item) => item.rating > 0);
+const averageRating =
+	ratedItems.length > 0
+		? (
+				ratedItems.reduce((sum, item) => sum + item.rating, 0) /
+				ratedItems.length
+			).toFixed(1)
+		: "0.0";
 ---
 
-<MainGridLayout title={i18n(I18nKey.bangumi)} description={i18n(I18nKey.bangumiSubtitle)}>
+<MainGridLayout title="追番" description="看过的番剧、电影与动漫">
   <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
-    <div class="card-base z-10 px-9 py-6 relative w-full">
-        <!-- 页面标题 -->
-        <div class="relative w-full mb-8">
-            <div class="mb-6">
-                <div class="page-heading">
-                    <div class="page-icon" aria-hidden="true">
-                        <Icon name="material-symbols:movie" />
-                    </div>
-                    <div>
-                        <h2>{i18n(I18nKey.bangumi)}</h2>
-                        <p>{i18n(I18nKey.bangumiSubtitle)}</p>
-                    </div>
-                    {!isDynamic && (
-                    <p class="page-updated">
-                        <span>{i18n(I18nKey.bangumiLastUpdated)}</span>
-                        <span>{buildTime}</span>
-                    </p>
-                    )}
+    <div class="card-base z-10 px-4 sm:px-6 md:px-9 py-4 sm:py-6 relative w-full">
+      <!-- 页面标题 -->
+      <div class="relative w-full mb-8">
+        <div class="mb-6">
+          <div class="page-heading">
+            <div class="page-icon" aria-hidden="true">
+              <Icon name="material-symbols:movie" />
+            </div>
+            <div>
+              <h2>追番</h2>
+              <p>看过的番剧、电影与动漫</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 追番（B 站 + 手动，合并显示） ==================== -->
+      <section>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-2">
+            <Icon name="fa7-brands:bilibili" class="text-[1.4rem] text-(--primary)" />
+            <h3 class="text-xl font-bold">{i18n(I18nKey.bilibili)}</h3>
+          </div>
+          <p class="page-updated">
+            <span>{i18n(I18nKey.animeLastUpdated)}</span>
+            <span>{buildTime}</span>
+          </p>
+        </div>
+
+        {showBilibili && !isBilibiliConfigured && manualAnimeList.length === 0 ? (
+          /* 未配置提示 */
+          <div class="text-center py-16">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
+              <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
+            </div>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
+              {i18n(I18nKey.bilibiliNotConfigured)}
+            </h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
+              {i18n(I18nKey.bilibiliNotConfiguredDesc)}
+            </p>
+          </div>
+        ) : (
+          <>
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+              <div class="bg-(--card-bg) rounded-xl p-3 sm:p-4 border border-(--line-divider)">
+                <div class="flex items-center gap-2 sm:gap-3">
+                  <div class="h-8 w-8 sm:h-10 sm:w-10 rounded-lg bg-(--primary)/10 flex items-center justify-center shrink-0">
+                    <Icon name="material-symbols:movie-filter" class="text-[1rem] sm:text-[1.25rem] text-(--primary)" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400">{i18n(I18nKey.animeTotal)}</div>
+                    <div class="text-lg sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100">{totalCount}</div>
+                  </div>
                 </div>
+              </div>
+              <div class="bg-(--card-bg) rounded-xl p-3 sm:p-4 border border-(--line-divider)">
+                <div class="flex items-center gap-2 sm:gap-3">
+                  <div class="h-8 w-8 sm:h-10 sm:w-10 rounded-lg bg-pink-500/10 flex items-center justify-center shrink-0">
+                    <Icon name="material-symbols:favorite" class="text-[1rem] sm:text-[1.25rem] text-pink-500" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400">{i18n(I18nKey.animeAverageRating)}</div>
+                    <div class="text-lg sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100">{averageRating}</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-      {isDynamic ? (
-        /* ==================== Dynamic 模式 ==================== */
-        <>
-          {!isUserIdConfigured ? (
-            <div class="text-center py-16">
-              <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
-                <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
-              </div>
-              <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
-                未配置 Bangumi 用户ID
-              </h2>
-              <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
-                请在 src/config/siteConfig.ts 中配置你的 Bangumi 用户ID
-              </p>
-            </div>
-          ) : (
-            <BangumiGrid
-              client:load
-              subjectBaseUrl={bangumiConfig.subjectBaseUrl}
-              fetchConfig={{
-                username: bangumiConfig.username!,
-                apiUrl: bangumiConfig.apiUrl,
-                categories: bangumiConfig.categories,
-                categoryOrder: siteConfig.bangumi?.categoryOrder || [],
-                pagination: bangumiConfig.pagination,
-                nsfw: bangumiConfig.nsfw,
-              }}
-            />
-          )}
-        </>
-      ) : (
-        /* ==================== Static 模式 ==================== */
-        <>
-      {fetchFailed ? (
-        <div class="text-center py-16">
-          <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
-            <Icon name="material-symbols:error-outline" class="text-[2rem] text-red-500" />
-          </div>
-          <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
-            {i18n(I18nKey.bangumiFetchError)}
-          </h2>
-          <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
-            {i18n(I18nKey.bangumiFetchErrorDesc)}
-          </p>
-        </div>
-      ) : tabs.length > 0 ? (
-        <>
-          <BangumiGrid client:load tabs={tabs} initialActiveTab={activeTab} bangumiData={bangumiData} subjectBaseUrl={bangumiConfig.subjectBaseUrl} nsfw={bangumiConfig.nsfw} />
-        </>
-      ) : (
-        <div class="text-center py-16">
-          <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
-            <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
-          </div>
-          <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
-            {isUserIdConfigured ? i18n(I18nKey.bangumiEmpty) : "未配置 Bangumi 用户ID"}
-          </h2>
-          <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
-            {isUserIdConfigured ? i18n(I18nKey.bangumiEmptyReason) : "请在 src/config/siteConfig.ts 中配置你的 Bangumi 用户ID"}
-          </p>
-        </div>
-      )}
-        </>
-      )}
-		</div>
+            <!-- 番剧网格（Svelte 交互组件） -->
+            <BilibiliGrid client:load items={mergedAnimeList} />
+          </>
+        )}
+      </section>
     </div>
   </div>
 </MainGridLayout>

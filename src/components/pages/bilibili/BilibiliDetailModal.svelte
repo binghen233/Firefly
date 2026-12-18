@@ -5,10 +5,11 @@ import type { StandardizedAnime } from "@/types/bilibili";
 
 interface Props {
 	anime: StandardizedAnime | null;
+	sourceLabel?: string;
 	onclose: () => void;
 }
 
-let { anime, onclose }: Props = $props();
+let { anime, sourceLabel = "Bilibili", onclose }: Props = $props();
 
 /** 将元素挂载到 body，脱离 overflow:hidden 容器 */
 function portal(node: HTMLElement) {
@@ -94,7 +95,6 @@ function getTypeColor(seasonType: number): string {
 							alt={anime.title}
 							class="h-full w-full object-cover opacity-0 transition-opacity duration-500"
 							referrerpolicy="no-referrer"
-							crossorigin="anonymous"
 							onload={(e) => {
 								const img = e.currentTarget as HTMLElement;
 								img.style.opacity = '1';
@@ -142,7 +142,7 @@ function getTypeColor(seasonType: number): string {
 							</span>
 						{/if}
 						<span class="inline-flex items-center rounded-lg bg-pink-500/10 border-pink-500/20 text-pink-600 dark:text-pink-400 border px-3 py-1 text-xs font-bold">
-							Bilibili
+							{anime.sourceLabel || sourceLabel}
 						</span>
 					</div>
 
@@ -157,18 +157,20 @@ function getTypeColor(seasonType: number): string {
 					{/if}
 
 					<!-- 跳转按钮 -->
-					<a
-						href={anime.link}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-(--primary) px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-(--primary)/90 hover:shadow-lg"
-					>
-						<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-						</svg>
-						{i18n(I18nKey.animeWatchNow)}
-					</a>
+					{#if anime.link}
+						<a
+							href={anime.link}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-(--primary) px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-(--primary)/90 hover:shadow-lg"
+						>
+							<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+							</svg>
+							{i18n(I18nKey.animeWatchNow)}
+						</a>
+					{/if}
 				</div>
 			</div>
 		</div>

@@ -12,9 +12,10 @@ import BilibiliDetailModal from "./BilibiliDetailModal.svelte";
 interface Props {
 	items: StandardizedAnime[];
 	itemsPerPage?: number;
+	sourceLabel?: string;
 }
 
-let { items, itemsPerPage = 24 }: Props = $props();
+let { items, itemsPerPage = 24, sourceLabel = "Bilibili" }: Props = $props();
 
 // 状态
 let searchQuery = $state("");
@@ -172,14 +173,15 @@ function closeDetail() {
 			tabs={filterOptions().map(opt => ({ id: opt.value, name: opt.label, count: opt.count }))}
 			activeTab={activeFilter}
 			onTabChange={setFilter}
+			useHash={false}
 		/>
 	</div>
 
 	<!-- 卡片网格 -->
 	{#if pagedItems().length > 0}
-		<div class="media-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+		<div class="media-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
 			{#each pagedItems() as anime (anime.id)}
-				<BilibiliCard {anime} onclick={openDetail} />
+				<BilibiliCard {anime} {sourceLabel} onclick={openDetail} />
 			{/each}
 		</div>
 	{:else}
@@ -201,5 +203,5 @@ function closeDetail() {
 </div>
 
 <!-- 详情弹窗 -->
-<BilibiliDetailModal anime={selectedAnime} onclose={closeDetail} />
+<BilibiliDetailModal anime={selectedAnime} {sourceLabel} onclose={closeDetail} />
 

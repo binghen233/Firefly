@@ -91,7 +91,6 @@ export type SiteConfig = {
 		sponsor: boolean; // 打赏页面开关
 		guestbook: boolean; // 留言板页面开关
 		bangumi: boolean;
-		vndb: boolean;
 		mal: boolean; // MyAnimeList 页面开关
 		gallery: boolean; // 相册页面开关
 		bilibili: boolean; // 哔哩哔哩追番页面开关
@@ -189,17 +188,6 @@ export type SiteConfig = {
 			game?: boolean;
 			real?: boolean;
 		};
-		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
-	};
-
-	// VNDB 配置
-	vndb?: {
-		userId?: string; // VNDB 用户 ID，例如 "u2"
-		mode?: "static" | "dynamic"; // 数据模式：static=构建时获取，dynamic=客户端实时获取
-		downloadCovers?: boolean; // 构建时下载并压缩 VNDB 封面到本地
-		apiUrl?: string; // VNDB API 地址
-		vnBaseUrl?: string; // VNDB 条目详情页地址，末尾需要带 /
-		apiToken?: string; // 私密列表访问令牌，仅 static 模式下使用
 		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
 	};
 
