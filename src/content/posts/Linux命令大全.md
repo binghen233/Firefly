@@ -4,6 +4,8 @@ description: "Linux 常用命令分类速查手册，覆盖文件管理、文本
 published: 2024-12-26 12:20:00+08:00
 updated: 2026-05-10 20:00:00+08:00
 category: Linux
+series: "Linux 与服务器"
+seriesOrder: 1
 tags: [系统, Linux]
 ---
 

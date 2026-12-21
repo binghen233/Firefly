@@ -3,6 +3,8 @@ title: Python
 description: "Python 系统学习笔记：基础语法与数据类型、流程控制、函数、列表字典等数据结构、面向对象、异常处理、常用标准库与进阶特性。"
 published: 2025-03-29 22:00:00+08:00
 category: 编程语言
+series: "Python 工具链"
+seriesOrder: 1
 tags: [Python]
 ---
 

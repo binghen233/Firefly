@@ -4,6 +4,8 @@ description: "在 openEuler 22.03 上部署 OpenStack Train 的完整指南，�
 published: 2025-11-21 12:00:00+08:00
 tags: [云计算, 系统管理, Linux]
 category: 云计算
+series: "Linux 与服务器"
+seriesOrder: 2
 ---
 
 

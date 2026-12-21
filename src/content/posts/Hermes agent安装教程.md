@@ -3,6 +3,8 @@ title: Hermes agent安装教程
 description: "Nous Research 开源的 Hermes agent 安装教程，介绍它与 OpenClaw 的定位差异、官方与国内两种安装方式以及安装后的配置。"
 published: 2026-05-21 19:00:00+08:00
 category: AI工具教程
+series: "AI 工具上手"
+seriesOrder: 2
 tags: [AI, Hermes]
 ---
 

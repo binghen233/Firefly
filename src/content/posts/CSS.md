@@ -3,6 +3,8 @@ title: CSS知识点
 description: "CSS 系统学习笔记：引入方式、各类选择器与优先级、字体与文本属性、盒子模型、Flex 与 Grid 布局、过渡动画和媒体查询。"
 published: 2025-01-14 20:00:00+08:00
 category: Web前端开发
+series: "前端基础"
+seriesOrder: 2
 tags: [Web, html, CSS]
 ---
 

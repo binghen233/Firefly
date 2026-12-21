@@ -3,6 +3,8 @@ title: Vibe Coding
 description: "Vibe Coding（氛围编程）入门：用自然语言描述需求让 AI 生成并重构代码，介绍角色分工、典型工作流以及与传统开发的对比。"
 published: 2026-09-11 22:00:00+08:00
 category: AI
+series: "AI 工具上手"
+seriesOrder: 3
 tags: [AI]
 ---
 

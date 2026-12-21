@@ -4,6 +4,8 @@ description: "uv 使用教程：安装升级、管理 Python 版本与虚拟环�
 published: 2026-08-24 13:00:00+08:00
 updated: 2026-08-31 20:00:00+08:00
 category: 编程语言
+series: "Python 工具链"
+seriesOrder: 2
 tags: [Python]
 ---
 

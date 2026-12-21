@@ -3,6 +3,8 @@ title: Claude Code 完整安装与配置教程
 description: "Claude Code 完整安装与配置教程，覆盖 Windows / Linux / macOS 三平台，含无 sudo 安装、接入 DeepSeek 等替代模型与故障排除。"
 published: 2026-05-15 09:00:00+08:00
 category: AI工具教程
+series: "AI 工具上手"
+seriesOrder: 1
 tags: [AI, Claude-Code]
 ---
 

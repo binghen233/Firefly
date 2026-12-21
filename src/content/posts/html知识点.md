@@ -3,6 +3,8 @@ title: HTML5知识点
 description: "HTML5 从入门到进阶笔记：文档骨架、常用标签、路径与超链接、列表表格、表单元素，以及语义化标签、Canvas 与本地存储。"
 published: 2025-01-12 16:00:00+08:00
 category: Web前端开发
+series: "前端基础"
+seriesOrder: 1
 tags: [Web, html]
 ---
 
