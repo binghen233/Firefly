@@ -57,9 +57,7 @@ const manualEntries = (Array.isArray(manualAnimeRaw)
 	: []) as unknown as ManualAnimeEntry[];
 
 const normalizeTitle = (s: string) =>
-	s
-		.toLowerCase()
-		.replace(/[\s（）()!！?？·・:：]/g, "");
+	s.toLowerCase().replace(/[\s（）()!！?？·・:：]/g, "");
 
 // 本地封面（以 / 开头）按站点 base 路径拼接
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -82,10 +80,14 @@ const bilibiliItems = animeList.filter(
 );
 
 const manualAnimeList: StandardizedAnime[] = manualEntries
-	.filter((item) => item && typeof item.title === "string" && item.title.trim() !== "")
+	.filter(
+		(item) =>
+			item && typeof item.title === "string" && item.title.trim() !== "",
+	)
 	.map((item, index) => {
 		const seasonType =
-			CATEGORY_TO_SEASON_TYPE[String(item.category ?? "anime").toLowerCase()] ?? 1;
+			CATEGORY_TO_SEASON_TYPE[String(item.category ?? "anime").toLowerCase()] ??
+			1;
 		return {
 			id: 1_000_000 + index,
 			title: item.title,
