@@ -268,28 +268,76 @@ const managerConfigStr = JSON.stringify({
     }
 
     // ── Meting fetch ─────────────────────────────────────────
+    // 单个实例最多等 7 秒就放弃，避免某个接口卡住时播放器一直转圈
+    var METING_TIMEOUT = 7000;
+    var METING_CACHE_KEY = 'fm:meting-ok-api';
+
+    // 合并主接口与备用接口，去重；上次成功的实例优先尝试，减少每次都从坏接口开始试
+    function getMetingApis() {
+        var apis = [];
+        [config.meting.api].concat(config.meting.fallbackApis || []).forEach(function (api) {
+            if (api && apis.indexOf(api) === -1) apis.push(api);
+        });
+
+        try {
+            var lastOk = sessionStorage.getItem(METING_CACHE_KEY);
+            if (lastOk && apis.indexOf(lastOk) > -1) {
+                apis = [lastOk].concat(apis.filter(function (api) { return api !== lastOk; }));
+            }
+        } catch (e) {
+            // sessionStorage 不可用（无痕模式 / 被禁用）时按原顺序尝试
+        }
+        return apis;
+    }
+
+    function rememberWorkingApi(api) {
+        if (api === config.meting.api) return;
+        try {
+            sessionStorage.setItem(METING_CACHE_KEY, api);
+        } catch (e) {
+            // 忽略存储失败
+        }
+    }
+
+    async function fetchWithTimeout(url) {
+        if (typeof AbortController === 'undefined') return fetch(url);
+        var controller = new AbortController();
+        var timer = setTimeout(function () {
+            controller.abort();
+        }, METING_TIMEOUT);
+        try {
+            return await fetch(url, { signal: controller.signal });
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    // 把 :server / :type / :id / :r 占位符替换成实际值
+    function buildMetingUrl(baseApi, server, type, id) {
+        var url = baseApi
+            .replace(':server', server)
+            .replace(':type', type)
+            .replace(':id', id)
+            .replace(':r', Math.random());
+        if (config.meting.auth) url += '&auth=' + config.meting.auth;
+        return url;
+    }
+
     async function fetchMetingData() {
         if (!config.meting) return;
         var m = config.meting;
-        var apis = [m.api].concat(m.fallbackApis || []);
+        var apis = getMetingApis();
 
         for (var i = 0; i < apis.length; i++) {
             var baseApi = apis[i];
-            if (!baseApi) continue;
             try {
-                var fetchUrl = baseApi
-                    .replace(':server', m.server)
-                    .replace(':type', m.type)
-                    .replace(':id', m.id)
-                    .replace(':r', Math.random());
-                if (m.auth) fetchUrl += '&auth=' + m.auth;
-
-                var res = await fetch(fetchUrl);
+                var res = await fetchWithTimeout(buildMetingUrl(baseApi, m.server, m.type, m.id));
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 var data = await res.json();
+                if (!Array.isArray(data) || data.length === 0) throw new Error('Empty response');
 
-                if (Array.isArray(data) && data.length > 0) {
-                    state.playlist = data.map(function (item) {
+                var list = data
+                    .map(function (item) {
                         return {
                             name: item.title || item.name || 'Unknown',
                             artist: item.author || item.artist || 'Unknown',
@@ -297,9 +345,16 @@ const managerConfigStr = JSON.stringify({
                             pic: item.pic || item.cover || '',
                             lrc: item.lrc
                         };
-                    });
-                    return;
-                }
+                    })
+                    // 没有 url 的曲目播不了，留着只会让播放器切歌时报错
+                    .filter(function (item) { return !!item.url; });
+
+                if (list.length === 0) throw new Error('No playable tracks');
+
+                state.playlist = list;
+                rememberWorkingApi(baseApi);
+                if (i > 0) console.info('Meting API fallback in use: ' + baseApi);
+                return;
             } catch (e) {
                 console.warn('Meting API failed for ' + baseApi, e);
             }
@@ -383,14 +438,15 @@ const managerConfigStr = JSON.stringify({
         currentTrackUrls = [track.url];
         currentTrackUrlIndex = 0;
 
-        var matchId = track.url.match(/[?&]id=([^&]+)/);
-        var matchServer = track.url.match(/[?&]server=([^&]+)/);
-        if (matchId && matchServer && config.meting && config.meting.fallbackApis) {
-            config.meting.fallbackApis.forEach(function (fallback) {
-                var fallbackUrl = fallback
-                    .replace(':server', matchServer[1])
-                    .replace(':type', 'url')
-                    .replace(':id', matchId[1]);
+        // 单曲播放失败时依次换实例：主接口和所有备用接口都排进候选队列
+        var trackBase = track.url ? track.url.split('?')[0] : '';
+        var matchId = track.url && track.url.match(/[?&]id=([^&]+)/);
+        var matchServer = track.url && track.url.match(/[?&]server=([^&]+)/);
+        if (matchId && matchServer && config.meting) {
+            getMetingApis().forEach(function (baseApi) {
+                // 同一实例已排在队首，且它下发的 url 自带 auth token，不要重复排
+                if (baseApi.split('?')[0] === trackBase) return;
+                var fallbackUrl = buildMetingUrl(baseApi, matchServer[1], 'url', matchId[1]);
                 if (currentTrackUrls.indexOf(fallbackUrl) === -1) {
                     currentTrackUrls.push(fallbackUrl);
                 }
