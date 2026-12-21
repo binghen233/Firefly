@@ -1,0 +1,21 @@
+---
+// Cloudflare Web Analytics
+// 无 Cookie、无指纹、约 3KB，官方承诺不采集个人身份信息，因此不需要隐私弹窗。
+// 数据在 Cloudflare 控制台「Web Analytics」里看，页面上不显示数字。
+// token 为空时本组件不会被渲染（见 Layout.astro 的条件判断）。
+interface Props {
+	token: string;
+	spa?: boolean;
+}
+
+const { token, spa = true } = Astro.props;
+const beaconConfig = JSON.stringify({ token, spa });
+---
+
+<script
+	is:inline
+	data-swup-ignore-script
+	data-cf-beacon={beaconConfig}
+	defer
+	src="https://static.cloudflareinsights.com/beacon.min.js"
+></script>

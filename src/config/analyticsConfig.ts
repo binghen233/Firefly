@@ -31,6 +31,14 @@ export const analyticsConfig: AnalyticsConfig = {
 			blockSelector: "",
 		},
 	},
+	// Cloudflare Web Analytics 统计配置
+	// 不写 Cookie、不做设备指纹，接入脚本约 3KB；token 留空则完全不加载脚本。
+	// 拿 token：Cloudflare 控制台 → 分析 → Web Analytics → 添加站点 → 复制 JS 片段里 data-cf-beacon 的 token
+	cloudflareWebAnalytics: {
+		token: "",
+		// 站点用 Swup 做无刷新跳转，需要开启 spa 上报，否则只统计首屏
+		spa: true,
+	},
 	// 51la 统计配置
 	la51Analytics: {
 		// 51la 统计 ID

@@ -1,0 +1,36 @@
+{
+	"name": "冰痕 - blog",
+	"short_name": "冰痕",
+	"description": "冰痕的个人博客：编程笔记、折腾记录与追番片单。",
+	"lang": "zh-CN",
+	"dir": "ltr",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait-primary",
+	"background_color": "#F1F8F6",
+	"theme_color": "#F1F8F6",
+	"icons": [
+		{
+			"src": "/favicon/pwa-192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/favicon/pwa-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "/favicon/pwa-512-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	],
+	"shortcuts": [
+		{ "name": "归档", "url": "/archive/" },
+		{ "name": "系列", "url": "/series/" },
+		{ "name": "追番", "url": "/bangumi/" }
+	]
+}

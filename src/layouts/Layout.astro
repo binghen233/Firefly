@@ -1,4 +1,5 @@
 ---
+import CloudflareWebAnalytics from "@components/analytics/CloudflareWebAnalytics.astro";
 import GoogleAnalytics from "@components/analytics/GoogleAnalytics.astro";
 import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
@@ -189,6 +190,12 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
             screenRecord={analyticsConfig.la51Analytics?.screenRecord}
             />
     )}
+    {analyticsConfig?.cloudflareWebAnalytics?.token && (
+      <CloudflareWebAnalytics
+        token={analyticsConfig.cloudflareWebAnalytics.token}
+        spa={analyticsConfig.cloudflareWebAnalytics.spa}
+      />
+    )}
 
     <title>{pageTitle}</title>
     <meta
@@ -274,6 +281,18 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
         sizes={appleTouchIcon.sizes}
       />
     )}
+
+    <!-- PWA：可添加到主屏（manifest）+ 弱网离线兜底（service worker） -->
+    <link rel="manifest" href={url("/manifest.webmanifest")} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={siteConfig.title} />
+    <script is:inline data-swup-ignore-script define:vars={{ isProd: import.meta.env.PROD }}>
+      if (isProd && "serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {});
+        });
+      }
+    </script>
 
     <!-- 为特定域名的图片添加 referrerpolicy 以解决 403 问题 -->
     <!-- 注：静态图片（ImageWrapper 组件、Markdown 正文图）已在构建期加好 referrerpolicy；
