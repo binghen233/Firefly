@@ -12,7 +12,7 @@ export const profileConfig: ProfileConfig = {
 	name: "冰痕",
 
 	// 个人签名
-	bio: "这个人很懒什么都没有留下······",
+	bio: "记录折腾与踩坑过程",
 
 	// 链接配置
 	// 已经预装的图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons

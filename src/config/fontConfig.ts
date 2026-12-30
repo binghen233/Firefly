@@ -23,35 +23,218 @@
  */
 import type { FontDefinition, FontSelectionConfig } from "@/types/fontConfig";
 
+// Fontsource 子集文件的 unicode-range 声明（与 Fontsource provider 下发的值一致）。
+// 本地字体按子集拆成多个文件后，靠 unicode-range 让浏览器按字符自动选用对应子集。
+const LATIN_UNICODE_RANGE = [
+	"U+0000-00FF",
+	"U+0131",
+	"U+0152-0153",
+	"U+02BB-02BC",
+	"U+02C6",
+	"U+02DA",
+	"U+02DC",
+	"U+0304",
+	"U+0308",
+	"U+0329",
+	"U+2000-206F",
+	"U+20AC",
+	"U+2122",
+	"U+2191",
+	"U+2193",
+	"U+2212",
+	"U+2215",
+	"U+FEFF",
+	"U+FFFD",
+];
+const CYRILLIC_UNICODE_RANGE = [
+	"U+0301",
+	"U+0400-045F",
+	"U+0490-0491",
+	"U+04B0-04B1",
+	"U+2116",
+];
+
 // ─── Astro Font API 字体定义 ───────────────────────────────
 // 适用于 Astro Font API 的字体配置，支持自动下载、缓存和优化加载
 // 本地开发调试的情况下，修改后需要每次重启开发服务器才能生效
+//
+// 注意：原先这三个字体走 provider: "fontsource"，dev/build 时需从 cdn.jsdelivr.net
+// 在线拉取字体文件；该域名在当前网络下会被重置连接（fetch failed），导致 dev 直接启动失败。
+// 现已改为 provider: "local"，字体文件（Fontsource 原文件）放在 public/assets/fonts/，
+// 不再依赖任何在线字体 CDN。增删字重/子集时需同步增删对应 woff2 文件。
 export const fontsList: FontDefinition[] = [
 	{
 		name: "Zen Maru Gothic",
 		cssVariable: "--font-zen-maru-gothic",
-		provider: "fontsource",
-		weights: ["300", "400", "500", "600", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: [
+				{
+					weight: "300",
+					style: "normal",
+					src: ["./public/assets/fonts/zen-maru-gothic-latin-300-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "400",
+					style: "normal",
+					src: ["./public/assets/fonts/zen-maru-gothic-latin-400-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "500",
+					style: "normal",
+					src: ["./public/assets/fonts/zen-maru-gothic-latin-500-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "700",
+					style: "normal",
+					src: ["./public/assets/fonts/zen-maru-gothic-latin-700-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "300",
+					style: "normal",
+					src: [
+						"./public/assets/fonts/zen-maru-gothic-cyrillic-300-normal.woff2",
+					],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "400",
+					style: "normal",
+					src: [
+						"./public/assets/fonts/zen-maru-gothic-cyrillic-400-normal.woff2",
+					],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "500",
+					style: "normal",
+					src: [
+						"./public/assets/fonts/zen-maru-gothic-cyrillic-500-normal.woff2",
+					],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "700",
+					style: "normal",
+					src: [
+						"./public/assets/fonts/zen-maru-gothic-cyrillic-700-normal.woff2",
+					],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+			],
+		},
 		fallbacks: ["sans-serif"],
 	},
 	{
 		name: "Inter",
 		cssVariable: "--font-inter",
-		provider: "fontsource",
-		weights: ["300", "400", "500", "600", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: [
+				{
+					weight: "300",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-latin-300-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "400",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-latin-400-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "500",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-latin-500-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "600",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-latin-600-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "700",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-latin-700-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "300",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-cyrillic-300-normal.woff2"],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "400",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-cyrillic-400-normal.woff2"],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "500",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-cyrillic-500-normal.woff2"],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "600",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-cyrillic-600-normal.woff2"],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "700",
+					style: "normal",
+					src: ["./public/assets/fonts/inter-cyrillic-700-normal.woff2"],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+			],
+		},
 		fallbacks: ["sans-serif"],
 	},
 	{
 		name: "JetBrains Mono",
 		cssVariable: "--font-jetbrains-mono",
-		provider: "fontsource",
-		weights: ["400", "700"],
-		styles: ["normal"],
-		subsets: ["latin", "cyrillic"],
+		provider: "local",
+		options: {
+			variants: [
+				{
+					weight: "400",
+					style: "normal",
+					src: ["./public/assets/fonts/jetbrains-mono-latin-400-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "700",
+					style: "normal",
+					src: ["./public/assets/fonts/jetbrains-mono-latin-700-normal.woff2"],
+					unicodeRange: LATIN_UNICODE_RANGE,
+				},
+				{
+					weight: "400",
+					style: "normal",
+					src: [
+						"./public/assets/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+					],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+				{
+					weight: "700",
+					style: "normal",
+					src: [
+						"./public/assets/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+					],
+					unicodeRange: CYRILLIC_UNICODE_RANGE,
+				},
+			],
+		},
 		fallbacks: [
 			"ui-monospace",
 			"SFMono-Regular",

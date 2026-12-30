@@ -49,6 +49,8 @@ export type FontDefinition = {
 			src: string[];
 			weight?: string | number;
 			style?: string;
+			/** 该字体文件覆盖的 Unicode 范围（按子集拆分本地字体时用于让浏览器按字符拼接） */
+			unicodeRange?: string[];
 		}>;
 		[key: string]: unknown;
 	};
